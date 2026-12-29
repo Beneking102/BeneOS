@@ -27,7 +27,7 @@
 - **Security Toolbox**: JWT decoder, hash identifier, secure password generator, IPv4 subnet calculator, Unix-time converter.
 - **DNS Lab**: real DNS-over-HTTPS queries (Cloudflare) and a mail-security check (SPF, DMARC, DKIM).
 - **Vault**: AES-256-GCM encrypted note (PBKDF2, 250k iterations), stored only in your browser.
-- **Pentest Report Generator**: CVSS 3.1 calculator, 12 finding templates (CWE / OWASP mapped), automatic management summary, severity chart, export to Markdown, standalone HTML and PDF (print), JSON backup/import. Autosave in the browser, example report included.
+- **Pentest Report Generator**: CVSS 3.1 calculator, 12 finding templates (CWE / OWASP mapped), automatic management summary, severity chart, export to Markdown, standalone HTML and PDF (print), JSON backup/import. Autosave in the browser.
 - Cipher Lab, Password Lab, Hash Breaker, Log Hunter, Packet Defender, Phish or Legit?, **Cyber Globe** (simulated attack map).
 - **Mini CTF** with 9 flags hidden across the OS (login screen, terminal, file system, DevTools console, a cheat code …).
 - Terminal with `dig` (real DNS), `nmap` (simulated), `sha256`, `top`, `kill`, `ws`, `ping`, tab completion and more.

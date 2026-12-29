@@ -133,17 +133,6 @@ window.EXTRA_APPS = window.EXTRA_APPS || {};
     return out;
   }
   const load = () => { const d = store.get(KEY, null); return d ? sanitize(d) : blank(); };
-  const demo = () => {
-    const d = blank(), t = n => TEMPLATES.find(x => x.name.startsWith(n));
-    Object.assign(d.meta, { title: "Web-Applikationstest Online-Shop", client: "Muster GmbH (fiktives Beispiel)", period: "1. bis 5. Juni 2026", scope: "- https://shop.example.test (Webshop, Testumgebung)\n- https://api.example.test (REST-API)\nNicht im Scope: Produktivsysteme, Social Engineering, DoS-Tests.", summary: "Alle Angaben in diesem Bericht sind fiktive Beispieldaten zur Demonstration des Generators." });
-    const mk = (n, over) => { const x = t(n); return { id: uid(), title: x.name, vec: V(x.vec), asset: "", desc: x.desc, impact: x.impact, repro: x.repro, fix: x.fix, refs: x.refs, ...over }; };
-    d.findings.push(
-      mk("SQL-Injection", { asset: "https://shop.example.test/login (Parameter: user)", repro: "1. Im Feld „user“ der Anmeldung ein einfaches Anführungszeichen (') senden.\n2. Die Anwendung antwortet mit einer SQL-Fehlermeldung.\n3. Mit ' OR '1'='1 -- wird die Anmeldung ohne gültiges Passwort umgangen." }),
-      mk("Gespeichertes", { asset: "https://shop.example.test/product/42 (Bewertungsfunktion)", repro: "1. Als angemeldeter Nutzer eine Produktbewertung mit einer Test-Payload speichern.\n2. Die Produktseite als anderer Nutzer aufrufen.\n3. Die Payload wird im Browser ausgeführt." }),
-      mk("Fehlende Security-Header", { asset: "https://shop.example.test", repro: "1. Antwortheader mit curl -I abrufen.\n2. Es fehlen: Content-Security-Policy, Strict-Transport-Security, X-Content-Type-Options." }),
-    );
-    return d;
-  };
 
   /* ---------- Rendering (HTML / Markdown) ---------- */
   const sorted = d => d.findings.map(f => ({ f, c: cvss(f.vec) })).sort((a, b) => b.c.score - a.c.score || a.f.title.localeCompare(b.f.title));
@@ -238,7 +227,7 @@ window.EXTRA_APPS = window.EXTRA_APPS || {};
         body.querySelector(".rp-view").innerHTML = `<div class="rp-grid">${fld("title", "Titel")}${fld("client", "Kunde")}${fld("tester", "Erstellt von")}${fld("date", "Datum", "date")}${fld("period", "Testzeitraum")}${fld("version", "Version")}
           <label class="rp-l">Vertraulichkeit<select class="field" data-m="conf">${["Vertraulich", "Streng vertraulich", "Intern", "Öffentlich"].map(o => `<option ${doc.meta.conf === o ? "selected" : ""}>${o}</option>`).join("")}</select></label></div>
           ${area("scope", "Scope (Listen mit „- “ beginnen)", 4)}${area("method", "Methodik", 3)}${area("summary", "Eigene Ergänzung zur Management Summary (optional, die Zahlen werden automatisch erzeugt)", 3)}
-          <div class="opbar" style="margin-top:12px"><button class="btn" id="rdemo">🧪 Beispielbericht laden</button><button class="btn" id="rnew">🗋 Neuer Bericht</button><button class="btn" id="rjson">⬇ JSON sichern</button><button class="btn" id="rload">⬆ JSON laden</button><input type="file" id="rfile" accept="application/json,.json" hidden></div>
+          <div class="opbar" style="margin-top:12px"><button class="btn" id="rnew">🗋 Neuer Bericht</button><button class="btn" id="rjson">⬇ JSON sichern</button><button class="btn" id="rload">⬆ JSON laden</button><input type="file" id="rfile" accept="application/json,.json" hidden></div>
           <div class="dim" style="margin-top:8px;font-size:12px">Autosave im Browser. Nichts wird hochgeladen. Vorlagentexte sind Beispiele. Vor der Nutzung beim Kunden fachlich prüfen.</div><div id="rmsg" style="min-height:20px;margin-top:6px"></div>`;
       };
       const listHtml = () => doc.findings.map(f => { const c = cvss(f.vec); return `<button class="rp-item ${f.id === sel ? "on" : ""}" data-sel="${esc(f.id)}"><span class="rpt-sev" style="background:${SEV[c.sev].col}">${c.score.toFixed(1)}</span><span class="rp-t">${esc(f.title)}</span></button>`; }).join("") || `<div class="dim" style="padding:10px">Noch keine Findings. Füge eines hinzu oder wähle eine Vorlage.</div>`;
@@ -299,7 +288,6 @@ window.EXTRA_APPS = window.EXTRA_APPS || {};
         v.onchange = v.oninput;
         const msg = t => { const m = $("#rmsg", body); if (m) m.textContent = t; };
         const bind = (id, fn) => { const el_ = $(id, body); if (el_) el_.onclick = fn; };
-        bind("#rdemo", () => { doc = demo(); save(); sfx("success"); toast("🧪 Beispielbericht geladen (fiktive Daten)."); draw(); });
         bind("#rnew", function () { if (!this.dataset.sure) { this.dataset.sure = 1; this.textContent = "Wirklich neu beginnen?"; return; } doc = blank(); sel = null; save(); sfx("close"); draw(); });
         bind("#rjson", () => { download(slug(doc.meta.title) + ".json", "application/json", JSON.stringify({ meta: doc.meta, findings: doc.findings.map(f => ({ ...f, vector: cvss(f.vec).vector })) }, null, 2)); sfx("success"); });
         bind("#rload", () => $("#rfile", body).click());
