@@ -7,7 +7,7 @@ const ACH = {
   boot: ["🔌", "Willkommen im System", "In BeneOS eingeloggt"],
   admin: ["🕶", "Default Creds", "Als admin eingeloggt"],
   term: ["⌨", "Shell Access", "Das Terminal geöffnet"],
-  cert: ["🏅", "Certified", "Das eWPTX-Zertifikat angesehen"],
+  cert: ["🏅", "Certified", "Die Zertifikate angesehen"],
   repo: ["📦", "Source Diver", "Ein Repo geöffnet"],
   theme: ["🎨", "Stilbewusst", "Das Farbschema geändert"],
   flag1: ["🚩", "First Blood", "Die erste CTF-Flag gefunden"],

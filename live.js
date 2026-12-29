@@ -294,7 +294,10 @@ window.EXTRA_APPS = window.EXTRA_APPS || {};
     if (has("tipp", "tip", "trick")) return "💡 " + esc(pick(TIPS));
     if (has("flag", "flags", "hinweis", "hint", "ctf", "haenge fest")) { const n = store.get("hint-n", 0); store.set("hint-n", n + 1); return `🚩 Hinweis ${n % HINTS.length + 1}/${HINTS.length}: ${esc(HINTS[n % HINTS.length])} <br>${btn("ctf", "Mini CTF öffnen")}`; }
     // Wissen
-    if (has("ewptx", "zertifi", "cert", "certified")) { const c = (PROFILE.certs || [])[0]; return `🏅 <b>${esc(c.short)}</b> – ${esc(c.name)} (${esc(c.issuer)}). ${esc(c.note || "")} <br>${btn("certs", "Zertifikate ansehen")}`; }
+    if (has("ewptx", "ecir", "zertifi", "cert", "certified")) {
+      const all = PROFILE.certs || [], hit = all.filter(c => t.includes(c.short.toLowerCase()));
+      return `${(hit.length ? hit : all).map(c => `🏅 <b>${esc(c.short)}</b> – ${esc(c.name)} (${esc(c.issuer)}). ${esc(c.note || "")}`).join("<br>")} <br>${btn("certs", "Zertifikate ansehen")}`;
+    }
     if (has("bene guard", "bene-guard", "vs code", "vscode", "extension")) { const h = PROFILE.highlights.find(x => x.name === "bene-guard"); return `🛡 <b>bene-guard</b>: ${esc(h.desc)} <br><a href="${esc(h.url)}" target="_blank" rel="noopener noreferrer">→ ansehen</a>`; }
     if (has("npm scanner", "npm-scanner", "scanner", "cve")) { const h = PROFILE.highlights.find(x => x.name === "bene-npm-scanner"); return `🔎 <b>bene-npm-scanner</b>: ${esc(h.desc)} <br><a href="${esc(h.url)}" target="_blank" rel="noopener noreferrer">→ ausprobieren</a>`; }
     if (has("benedictum", "esolang", "programmiersprache")) { const h = PROFILE.highlights.find(x => x.name === "Benedictum"); return `📜 <b>Benedictum</b>: ${esc(h.desc)}`; }
@@ -313,8 +316,8 @@ window.EXTRA_APPS = window.EXTRA_APPS || {};
     if (has("tools", "toolbox", "werkzeug", "security lab", "security-tools")) return `Das Security Lab: ${btn("toolbox", "Toolbox")} ${btn("dnslab", "DNS Lab")} ${btn("vault", "Tresor")} ${btn("cipher", "Cipher Lab")} ${btn("passlab", "Password Lab")} ${btn("hashbreak", "Hash Breaker")} ${btn("loghunter", "Log Hunter")} ${btn("globe", "Cyber Globe")}`;
     if (has("musik", "radio", "song")) return `Musik gibt's im ${btn("radio", "Synthwave Radio")} – live synthetisiert. 🎧`;
     if (has("danke", "thx", "thanks", "super", "cool", "geil")) return "Gern geschehen! 😎";
-    if (has("hallo", "hi", "hey", "moin", "servus", "guten")) return "Hallo! 👋 Ich bin BeneBot. Frag mich nach Bene, seinen Projekten, dem eWPTX – oder sag mir, was ich öffnen oder umstellen soll.";
-    if (has("hilfe", "help", "was kannst", "befehle", "funktion")) return `Ich kann: <br>• <b>Fragen beantworten</b> (Bene, Skills, eWPTX, Projekte, Kontakt)<br>• <b>Apps öffnen</b> („öffne Tetris“)<br>• <b>Einstellungen ändern</b> („Hintergrund aurora“, „Theme pink“, „Sound aus“)<br>• <b>CTF-Hinweise</b> geben, Witze erzählen, Tipps geben, den Bildschirm sperren.`;
+    if (has("hallo", "hi", "hey", "moin", "servus", "guten")) return "Hallo! 👋 Ich bin BeneBot. Frag mich nach Bene, seinen Projekten, seinen Zertifikaten – oder sag mir, was ich öffnen oder umstellen soll.";
+    if (has("hilfe", "help", "was kannst", "befehle", "funktion")) return `Ich kann: <br>• <b>Fragen beantworten</b> (Bene, Skills, Zertifikate, Projekte, Kontakt)<br>• <b>Apps öffnen</b> („öffne Tetris“)<br>• <b>Einstellungen ändern</b> („Hintergrund aurora“, „Theme pink“, „Sound aus“)<br>• <b>CTF-Hinweise</b> geben, Witze erzählen, Tipps geben, den Bildschirm sperren.`;
     return `Hm, da bin ich überfragt. 🤔 Versuch es mit „Wer ist Bene?“, „Zeig mir die Security-Tools“ oder „Öffne das Terminal“.`;
   }
 
@@ -322,7 +325,7 @@ window.EXTRA_APPS = window.EXTRA_APPS || {};
     title: "BeneBot", icon: "🤖", group: "System", w: 440, h: 560,
     render(body) {
       body.innerHTML = `<div class="chat"><div class="msgs" id="cm"></div>
-        <div class="chips" id="cs" style="padding:6px 10px">${["Wer ist Bene?", "eWPTX?", "Zeig mir die Security-Tools", "Öffne das Terminal", "Gib mir einen Hinweis", "Erzähl einen Witz"].map(x => `<button class="chip">${x}</button>`).join("")}</div>
+        <div class="chips" id="cs" style="padding:6px 10px">${["Wer ist Bene?", "Zertifikate?", "Zeig mir die Security-Tools", "Öffne das Terminal", "Gib mir einen Hinweis", "Erzähl einen Witz"].map(x => `<button class="chip">${x}</button>`).join("")}</div>
         <form id="cf" class="cform"><input class="field" id="ci" autocomplete="off" placeholder="Frag mich etwas …" aria-label="Nachricht" style="margin:0"><button class="btn">Senden</button></form></div>`;
       const msgs = $("#cm", body), input = $("#ci", body);
       const add = (who, html, isText) => { const d = el("div", "msg " + who); if (isText) d.textContent = html; else d.innerHTML = html; msgs.append(d); msgs.scrollTop = msgs.scrollHeight; return d; };
@@ -333,7 +336,7 @@ window.EXTRA_APPS = window.EXTRA_APPS || {};
       const send = text => { text = text.trim().slice(0, 300); if (!text) return; add("me", text, true); sfx("click"); reply(text); };
       $("#cf", body).onsubmit = e => { e.preventDefault(); send(input.value); input.value = ""; };
       $("#cs", body).onclick = e => { const c = e.target.closest(".chip"); if (c) send(c.textContent); };
-      add("bot", `Hi, ich bin <b>BeneBot</b> 🤖 – dein Guide durch BeneOS. Frag mich nach Bene, seinen Projekten oder dem eWPTX, oder sag mir, was ich öffnen soll.`);
+      add("bot", `Hi, ich bin <b>BeneBot</b> 🤖 – dein Guide durch BeneOS. Frag mich nach Bene, seinen Projekten oder Zertifikaten, oder sag mir, was ich öffnen soll.`);
       setTimeout(() => input.focus(), 50);
     },
   };

@@ -14,15 +14,29 @@ const PROFILE = {
     ["Threat Modeling (STRIDE)", 55],
     ["TypeScript / Python", 75],
   ],
-  // Zertifikate: leere Felder (date, id, verify) werden einfach nicht angezeigt
+  // Zertifikate (neuestes zuerst): leere Felder (date, expires, id, verify, image) werden einfach nicht angezeigt
   certs: [
     {
-      short: "eWPTX",
-      name: "eLearnSecurity Web application Penetration Tester eXtreme",
+      short: "eCIR",
+      name: "Certified Incident Responder",
       issuer: "INE Security",
-      date: "",       // z. B. "Mai 2026"
-      id: "",         // Credential-ID
-      verify: "",     // Verifizierungs-Link (https://…)
+      date: "29.12.2026",
+      expires: "29.12.2029",
+      id: "205547007",
+      verify: "https://certs.ine.com/8125c636-0ca7-4f8b-9b3a-0b9651d60869",
+      image: "certs/ecir.webp",
+      note: "Praxisorientierte Zertifizierung für Incident Response: Sicherheitsvorfälle erkennen, analysieren und darauf reagieren.",
+      topics: ["Incident Response", "Threat Detection", "SIEM Operations", "PCAP-Analyse"],
+    },
+    {
+      short: "eWPTX",
+      name: "Web Application Penetration Tester eXtreme",
+      issuer: "INE Security",
+      date: "10.09.2026",
+      expires: "10.09.2029",
+      id: "193773977",
+      verify: "https://certs.ine.com/c09ebb94-6558-4509-9976-5171e14e09bc",
+      image: "certs/ewptx.webp",
       note: "Praxisorientierte Zertifizierung für fortgeschrittenes Penetration Testing von Webanwendungen.",
       topics: ["Advanced XSS", "SQL Injection", "XXE", "SSRF", "Deserialisierung", "WAF-/Filter-Bypass", "API-Security"],
     },
@@ -705,8 +719,8 @@ function enterDesktop(user) {
   ["desktop", "taskbar"].forEach(id => { $("#" + id).hidden = false; });
   document.body.classList.add("entered");
   buildStart();
-  const c = (PROFILE.certs || [])[0];
-  if (c) { const w = $("#badge"); w.hidden = false; w.innerHTML = `<span>🏅</span><b>${esc(c.short)}</b><small>certified</small>`; w.onclick = () => openApp("certs"); }
+  const certs = PROFILE.certs || [];
+  if (certs.length) { const w = $("#badge"); w.hidden = false; w.innerHTML = `<span>🏅</span>${certs.map(c => `<b>${esc(c.short)}</b>`).join("")}<small>certified</small>`; w.onclick = () => openApp("certs"); }
   openApp("about");
   if (user === "admin") toast("🚩 Willkommen, <b>admin</b>! Flag: <code>BENE{d3f4ult_cr3ds_f41l}</code><br><small>Default-Credentials sind ein Klassiker – trag die Flag im Mini CTF ein.</small>");
   else toast(`Willkommen, <b>${esc(user)}</b>. Drück <code>Strg+K</code> für die Suche oder tippe <code>help</code> im Terminal 👾`);

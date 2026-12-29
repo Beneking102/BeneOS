@@ -10,12 +10,13 @@ window.EXTRA_APPS.certs = {
   title: "Zertifikate", icon: "🏅", group: "System", w: 580, h: 540,
   render(body) {
     const rows = (PROFILE.certs || []).map(c => {
-      const meta = [["Aussteller", c.issuer], ["Ausgestellt", c.date], ["Credential-ID", c.id]].filter(m => m[1]);
+      const meta = [["Aussteller", c.issuer], ["Ausgestellt", c.date], ["Gültig bis", c.expires], ["Credential-ID", c.id]].filter(m => m[1]);
       return `<article class="cert"><div class="seal">${esc(c.short)}</div>
-        <div class="cert-main"><h2 style="margin:0">${esc(c.short)}</h2><div class="cert-full">${esc(c.name)}</div>
+        <div class="cert-main"><h2 style="margin:0;text-transform:none">${esc(c.short)}</h2><div class="cert-full">${esc(c.name)}</div>
         <div class="cert-meta">${meta.map(([k, v]) => `<div><span class="dim">${k}</span> ${esc(v)}</div>`).join("")}</div>
         <p class="dim">${esc(c.note || "")}</p>
         <div>${(c.topics || []).map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+        ${c.image ? `<a class="cert-img" href="${esc(c.image)}" target="_blank" rel="noopener"><img src="${esc(c.image)}" alt="${esc(`Urkunde ${c.short} – ${c.name}`)}" loading="lazy"></a>` : ""}
         ${safeUrl(c.verify) ? `<div class="links" style="margin-top:10px"><a href="${esc(safeUrl(c.verify))}" target="_blank" rel="noopener">✔ Zertifikat verifizieren</a></div>` : ""}</div></article>`;
     }).join("");
     body.innerHTML = `<div class="pad"><h1>Zertifikate</h1><div class="dim">Nachweise, die ich mir erarbeitet habe.</div><div style="margin-top:12px">${rows}</div>

@@ -1,6 +1,6 @@
 # BeneOS
 
-> A cyber-themed operating system that runs entirely in your browser – the portfolio of **Benedikt Pankratz**, Junior Cybersecurity Consultant (eWPTX).
+> A cyber-themed operating system that runs entirely in your browser – the portfolio of **Benedikt Pankratz**, Junior Cybersecurity Consultant (eWPTX, eCIR).
 
 **Live:** https://beneos.netlify.app
 
@@ -20,7 +20,7 @@
 
 **Portfolio**
 - **Every public GitHub repo is an app** – loaded live from the GitHub API, with an offline snapshot as fallback.
-- Profile with tabs (profile, highlights, tech stack), certificates (eWPTX), file explorer, 36 achievements.
+- Profile with tabs (profile, highlights, tech stack), certificates (eWPTX, eCIR; with image and verify link), file explorer, 36 achievements.
 - **BeneBot**: rule-based assistant that answers questions about the portfolio, opens apps, changes settings and gives CTF hints (no cloud AI, runs locally).
 
 **Security Lab**
@@ -49,7 +49,7 @@
 
 ## Customize
 
-- `os.js` → `PROFILE` block at the top: name, bio, skills, certificates (date / credential ID / verify link), live projects, links.
+- `os.js` → `PROFILE` block at the top: name, bio, skills, certificates (date / expiry / credential ID / verify link / image), live projects, links.
 - `lab.js`, `lab2.js` → Security Lab apps,36 achievements and file explorer.
 - `shell.js`, `shell2.js` → control center, widgets, screensaver, virtual desktops, overview, terminal extensions, easter eggs · `login.js` → login & lock screen.
 - `apps1.js` → calculator, paint · `games.js` → mini games · `report.js` → pentest report generator · `mobile.js` → mobile mode · `tools.js` → toolbox, DNS lab, vault · `live.js` → globe, task manager, radio, BeneBot.
