@@ -119,7 +119,7 @@
     try { await navigator.clipboard.writeText($("#flag").textContent); $("#copy").textContent = "✓ Kopiert"; } catch (e) { $("#copy").textContent = "Markieren"; }
   };
   $("#vcard").onclick = () => {
-    const v = "BEGIN:VCARD\r\nVERSION:3.0\r\nFN:Bene\r\nTITLE:Junior Cybersecurity Consultant\r\nURL:https://os.benedikt-pkr.info\r\nURL:https://github.com/Beneking102\r\nEND:VCARD\r\n";
+    const v = "BEGIN:VCARD\r\nVERSION:3.0\r\nFN:Bene\r\nTITLE:Cybersecurity Consultant\r\nURL:https://os.benedikt-pkr.info\r\nURL:https://github.com/Beneking102\r\nEND:VCARD\r\n";
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([v], { type: "text/vcard" })); a.download = "Bene.vcf"; a.click();
   };

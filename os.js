@@ -4,7 +4,7 @@
 const PROFILE = {
   user: "Beneking102",                       // GitHub-User: alle öffentlichen Repos werden automatisch Apps
   name: "Benedikt Pankratz",
-  tagline: "Junior Cybersecurity Consultant · Full-Stack Developer",
+  tagline: "Cybersecurity Consultant · Full-Stack Developer",
   location: "Bayern, Deutschland",
   bio: "Ich komme aus der Entwicklung und mache jetzt Cybersecurity: Schwachstellen finden, Supply-Chain absichern, Web-Apps auf Herz und Nieren testen. Dieses OS läuft komplett im Browser. Jede App auf dem Desktop ist eines meiner öffentlichen GitHub-Repos – automatisch live geladen.",
   skills: [                                  // Fokus-Bereiche, Prozente nach Gefühl anpassen
