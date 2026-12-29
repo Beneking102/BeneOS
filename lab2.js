@@ -80,7 +80,7 @@ window.EXTRA_APPS.files = {
     const app = id => ({ t: "app", app: id });
     const txt = text => ({ t: "text", text });
     const T = {
-      "readme.txt": txt(`Willkommen in ${PROFILE.name}s Dateisystem.\n\n/repos   – alle öffentlichen GitHub-Repos (live geladen)\n/tools   – die Security-Lab-Programme\n/certs   – Zertifikate\n\nTipp: Nicht alles ist auf den ersten Blick sichtbar. 😉`),
+      "readme.txt": txt(`Willkommen in ${PROFILE.name}s Dateisystem.\n\n/repos   alle öffentlichen GitHub-Repos (live geladen)\n/tools   die Security-Lab-Programme\n/certs   Zertifikate\n\nTipp: Nicht alles ist auf den ersten Blick sichtbar. 😉`),
       "passwords.txt": txt("hunter2\n\n(Ernsthaft: Passwörter gehören in einen Passwort-Manager, nicht in eine Textdatei.)"),
       certs: { t: "dir", c: Object.fromEntries((PROFILE.certs || []).map(c => [c.short + ".cert", app("certs")])) },
       repos: { t: "dir", c: Object.fromEntries(REPOS.map(r => [r.name, app("repo:" + r.name)])) },

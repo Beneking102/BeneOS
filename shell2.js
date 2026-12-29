@@ -173,16 +173,16 @@
     sfx("boom"); achieve("panic");
     const lines = ["[    0.000000] BeneOS kernel 3.0 (x86_64) starting …", "rm: removing '/home' … '/etc' … '/usr' … '/boot' …", "[    1.337000] EXT4-fs error: unable to read superblock",
       "Kernel panic - not syncing: Attempted to kill init!", "CPU: 0 PID: 1 Comm: init Not tainted 3.0-beneos #1", "---[ end Kernel panic - not syncing: Attempted to kill init! ]---", "",
-      "(Alles nur ein Scherz – nichts wurde gelöscht.)", "System wird wiederhergestellt … (Esc oder Klick = sofort)"];
+      "(Alles nur ein Scherz, nichts wurde gelöscht.)", "System wird wiederhergestellt … (Esc oder Klick = sofort)"];
     let i = 0;
     const iv = setInterval(() => { if (i < lines.length) p.textContent += lines[i++] + "\n"; }, 330);
-    const done = () => { clearInterval(iv); clearTimeout(to); p.remove(); toast("✔ System wiederhergestellt. Das war <code>rm -rf /</code> – zum Glück nur simuliert."); };
+    const done = () => { clearInterval(iv); clearTimeout(to); p.remove(); toast("✔ System wiederhergestellt. Das war <code>rm -rf /</code>, zum Glück nur simuliert."); };
     const to = setTimeout(done, 7500);
     p.addEventListener("click", done); p.addEventListener("keydown", done);
   };
 
   /* ---------- Terminal-Erweiterungen ---------- */
-  const QUOTES = ["„Security is a process, not a product.“ – Bruce Schneier", "„The only truly secure system is one that is powered off.“ – Gene Spafford", "„Amateure hacken Systeme, Profis hacken Menschen.“ – Bruce Schneier",
+  const QUOTES = ["„Security is a process, not a product.“ (Bruce Schneier)", "„The only truly secure system is one that is powered off.“ (Gene Spafford)", "„Amateure hacken Systeme, Profis hacken Menschen.“ (Bruce Schneier)",
     "„Never trust user input.“", "„There is no cloud, it's just someone else's computer.“", "„Passwords are like underwear: change them often, don't share them.“", "„Hope is not a strategy.“"];
   const sha = async s => Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s))), b => b.toString(16).padStart(2, "0")).join("");
   const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -205,7 +205,7 @@
     history: (a, args, c) => c.hist.map((h, i) => `${String(i + 1).padStart(4)}  ${esc(h)}`).join("\n"),
     ctf: () => { const n = store.get("ctf", []).length; return `Flags gefunden: <span class="hi">${n}</span> / 10  ·  ${n === 10 ? "<span class='ok'>Alle! 🏆</span>" : "tippe <span class='hi'>open ctf</span>"}`; },
     fortune: () => esc(pick(QUOTES)),
-    cowsay: (a, args) => { const t = esc(args.join(" ") || "Muuh – patch dein System!"); const l = "─".repeat(Math.min(40, t.length + 2)); return ` ┌${l}┐\n │ ${t} │\n └${l}┘\n        \\   ^__^\n         \\  (oo)\\_______\n            (__)\\       )\\/\\\n                ||----w |\n                ||     ||`; },
+    cowsay: (a, args) => { const t = esc(args.join(" ") || "Muuh, patch dein System!"); const l = "─".repeat(Math.min(40, t.length + 2)); return ` ┌${l}┐\n │ ${t} │\n └${l}┘\n        \\   ^__^\n         \\  (oo)\\_______\n            (__)\\       )\\/\\\n                ||----w |\n                ||     ||`; },
     sha256: async (a, args) => (args.length ? ct(await sha(args.join(" "))) : "<span class='err'>Nutzung: sha256 &lt;text&gt;</span>"),
     b64: (a, args) => ct(btoa(String.fromCharCode(...new TextEncoder().encode(args.join(" "))))),
     unb64: (a, args) => { try { return esc(new TextDecoder().decode(Uint8Array.from(atob(args.join("")), c => c.charCodeAt(0)))); } catch { return "<span class='err'>Kein gültiges Base64</span>"; } },
@@ -221,7 +221,7 @@
       const h = esc(args[0] || "benedikt-pkr.info");
       c.out(`PING ${h} (simuliert) 56 bytes of data.`);
       for (let i = 1; i <= 4; i++) { await wait(450); c.out(`64 bytes from ${h}: icmp_seq=${i} ttl=57 time=${(8 + Math.random() * 14).toFixed(1)} ms`); }
-      return `<span class="dim">Alles simuliert – es werden keine Pakete gesendet.</span>`;
+      return `<span class="dim">Alles simuliert, es werden keine Pakete gesendet.</span>`;
     },
     hack: async (a, args, c) => {
       const steps = ["Scanning ports 1-65535 …", "Found: 22/tcp ssh, 80/tcp http, 443/tcp https", "Fingerprinting service versions …", "Matching CVE database … (simuliert)", "Crafting payload …", "Bypassing WAF …", "Gaining shell …", "ACCESS GRANTED ▓▓▓▓▓▓▓▓▓▓ 100%"];
@@ -237,7 +237,7 @@
       const j = await L.doh(host, type);
       const ans = j.Answer || [];
       achieve("dig");
-      if (!ans.length) return `<span class="err">;; keine Antwort (Status ${j.Status}${j.Status === 3 ? " – NXDOMAIN" : ""})</span>`;
+      if (!ans.length) return `<span class="err">;; keine Antwort (Status ${j.Status}${j.Status === 3 ? ", NXDOMAIN" : ""})</span>`;
       return ans.map(r => `${esc(r.name)}\t${r.TTL}\tIN\t${esc(L.NAMES[r.type] || r.type)}\t${esc(r.data)}`).join("\n");
     },
   };
@@ -284,7 +284,7 @@
     } else if (CUR_WS === 3) {
       const g = k => store.get("hs-" + k, 0);
       const rows = [["🐍 Snake", Math.max(g("snake-wall"), g("snake-wrap"))], ["🧱 Tetris", g("tetris")], ["🛡 Defender", g("defender")], ["🎣 Phish", g("phish")], ["⌨ Typing", g("typing") ? g("typing") + " WPM" : 0], ["💣 Minesweeper", g("mines-easy") ? g("mines-easy") + " s" : 0]];
-      whs.innerHTML = `<div class="wgh-h">🏆 Highscores</div>` + rows.map(([k, v]) => `<div class="hsrow"><span>${k}</span><b>${v || "–"}</b></div>`).join("");
+      whs.innerHTML = `<div class="wgh-h">🏆 Highscores</div>` + rows.map(([k, v]) => `<div class="hsrow"><span>${k}</span><b>${v || "-"}</b></div>`).join("");
     }
   };
   setInterval(() => { if (!document.hidden && CUR_WS > 1) updateScoreWidgets(); }, 3000);

@@ -80,7 +80,7 @@
     requestAnimationFrame(draw);
     document.body.animate([{ transform: "translate(0)" }, { transform: "translate(-8px,4px)" }, { transform: "translate(7px,-5px)" }, { transform: "translate(0)" }], { duration: 260 });
     await wait(4200);
-    reveal("Display-Bruch", "Keine Sorge – heil!", "Das Glas ist ganz. Der Sprung war nur ein Bild. Dein Herzschlag gerade war aber echt.");
+    reveal("Display-Bruch", "Keine Sorge, heil!", "Das Glas ist ganz. Der Sprung war nur ein Bild. Dein Herzschlag gerade war aber echt.");
   }
 
   /* ---------- 2) Endlos-Update ---------- */
@@ -287,7 +287,7 @@
       speechSynthesis.speak(u);
       await new Promise(r => { u.onend = r; setTimeout(r, 12000); });
     } catch { sub.textContent = say; await wait(6000); }
-    reveal("Fake-Anruf", "Aufgelegt.", "Niemand hat dich angerufen. Die Stimme war dein eigenes Handy – die Sprachausgabe deines Browsers.");
+    reveal("Fake-Anruf", "Aufgelegt.", "Niemand hat dich angerufen. Die Stimme war dein eigenes Handy, genauer die Sprachausgabe deines Browsers.");
   }
 
   /* ---------- 10) Selfie-Fahndung ---------- */
@@ -301,13 +301,13 @@
       const v = $("pvid");
       v.srcObject = stream; await v.play();
       $("psil").style.display = "none";
-      note.textContent = "Bitte lächeln – das Foto geht gleich an alle Metzgereien Bayerns.";
+      note.textContent = "Bitte lächeln, das Foto geht gleich an alle Metzgereien Bayerns.";
     } catch {
       note.textContent = "Ohne Kamera-Freigabe nehmen wir halt das Phantombild.";
     }
     await wait(7000);
     if (stream) stream.getTracks().forEach(t => t.stop());
-    reveal("Selfie-Fahndung", "Fahndung eingestellt.", "Das Kamerabild lief nur live in deinem Browser – kein Foto wurde gespeichert oder verschickt.");
+    reveal("Selfie-Fahndung", "Fahndung eingestellt.", "Das Kamerabild lief nur live in deinem Browser. Kein Foto wurde gespeichert oder verschickt.");
   }
 
   /* ---------- 11) Glücksrad ---------- */
@@ -347,7 +347,7 @@
     $("rh").textContent = "Oh … \"Nichts\". Knapp!";
     buzz(200);
     await wait(1800);
-    reveal("Glücksrad", "Leider nichts.", "Es gab nie einen Gewinn. 5 der 8 Felder hätten es sowieso nicht gegeben – das Rad war gezinkt. Genau wie echte \"Du hast gewonnen\"-Seiten.");
+    reveal("Glücksrad", "Leider nichts.", "Es gab nie einen Gewinn. 5 der 8 Felder hätten es sowieso nicht gegeben, das Rad war gezinkt. Genau wie echte \"Du hast gewonnen\"-Seiten.");
   }
 
   /* ---------- 12) Kopfstand ---------- */
@@ -395,7 +395,7 @@
     set();
     await done;
     $("semm").style.transform = "none";
-    reveal("Schüttel-Challenge", shakes ? `${shakes}× geschüttelt!` : "Gar nicht geschüttelt?", "Handys können keinen Leberkäs aufwärmen. Du hast es trotzdem versucht – weil ein Chip es gesagt hat.");
+    reveal("Schüttel-Challenge", shakes ? `${shakes}× geschüttelt!` : "Gar nicht geschüttelt?", "Handys können keinen Leberkäs aufwärmen. Du hast es trotzdem versucht, weil ein Chip es gesagt hat.");
   }
 
   /* ---------- 14) Fliege auf dem Display ---------- */
@@ -426,7 +426,7 @@
     const sp = $("splat");
     if (hits >= 3) { fly.style.display = "none"; sp.style.left = x + "px"; sp.style.top = y + "px"; sp.style.display = "block"; buzz(150); }
     await wait(900);
-    reveal("Fliege", hits >= 3 ? "Erwischt!" : "Sie ist immer noch da …", "Die Fliege war nie echt – du hast gerade versucht, dein eigenes Display zu erschlagen.");
+    reveal("Fliege", hits >= 3 ? "Erwischt!" : "Sie ist immer noch da …", "Die Fliege war nie echt. Du hast gerade versucht, dein eigenes Display zu erschlagen.");
   }
 
   // Semmel-Gutschein (eigene Seite) gehört auch zur Wundertüte

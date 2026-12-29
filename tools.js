@@ -17,11 +17,11 @@ window.EXTRA_APPS = window.EXTRA_APPS || {};
   const int2ip = n => [n >>> 24, (n >> 16) & 255, (n >> 8) & 255, n & 255].join(".");
 
   const HASHES = [
-    [/^\$2[abxy]?\$\d{2}\$[./A-Za-z0-9]{53}$/, "bcrypt – gut für Passwörter (langsam, gesalzen)"],
-    [/^\$argon2(id|i|d)\$/, "Argon2 – aktueller Standard für Passwort-Hashing"],
+    [/^\$2[abxy]?\$\d{2}\$[./A-Za-z0-9]{53}$/, "bcrypt: gut für Passwörter (langsam, gesalzen)"],
+    [/^\$argon2(id|i|d)\$/, "Argon2: aktueller Standard für Passwort-Hashing"],
     [/^\$6\$/, "SHA-512 crypt (Linux /etc/shadow)"], [/^\$5\$/, "SHA-256 crypt (Linux /etc/shadow)"], [/^\$1\$/, "MD5 crypt (veraltet!)"],
     [/^\$apr1\$/, "Apache MD5 (apr1)"], [/^\$(P|H)\$/, "phpass (WordPress/phpBB)"], [/^\{SSHA\}/, "Salted SHA-1 (LDAP)"],
-    [/^[a-f0-9]{32}$/i, "MD5 · NTLM · MD4 – schnell zu knacken, nie für Passwörter nutzen"], [/^[a-f0-9]{40}$/i, "SHA-1 (gebrochen für Signaturen) · MySQL5"],
+    [/^[a-f0-9]{32}$/i, "MD5 · NTLM · MD4: schnell zu knacken, nie für Passwörter nutzen"], [/^[a-f0-9]{40}$/i, "SHA-1 (gebrochen für Signaturen) · MySQL5"],
     [/^[a-f0-9]{56}$/i, "SHA-224 · SHA3-224"], [/^[a-f0-9]{64}$/i, "SHA-256 · SHA3-256 · Keccak-256"], [/^[a-f0-9]{96}$/i, "SHA-384 · SHA3-384"],
     [/^[a-f0-9]{128}$/i, "SHA-512 · SHA3-512 · Whirlpool"], [/^[a-f0-9]{16}$/i, "MySQL323 · Half MD5"],
   ];
@@ -32,15 +32,15 @@ window.EXTRA_APPS = window.EXTRA_APPS || {};
       const tabs = { jwt: "JWT", hash: "Hash-ID", pass: "Passwort", net: "Subnetz", time: "Zeit" };
       let cur = "jwt", timer = 0;
       const views = {
-        jwt: `<div class="dim">JWT einfügen – wird nur lokal dekodiert. Die Signatur wird <b>nicht</b> geprüft.</div>
+        jwt: `<div class="dim">JWT einfügen, wird nur lokal dekodiert. Die Signatur wird <b>nicht</b> geprüft.</div>
           <textarea class="field" id="jt" rows="4" spellcheck="false" placeholder="eyJhbGciOi…"></textarea>
           <div class="opbar"><button class="btn" id="jsample">Beispiel-Token</button></div><div id="jout"></div>`,
-        hash: `<div class="dim">Hash einfügen – die Erkennung basiert auf Länge und Format (Hinweis, kein Beweis).</div>
+        hash: `<div class="dim">Hash einfügen. Die Erkennung basiert auf Länge und Format (Hinweis, kein Beweis).</div>
           <input class="field" id="hi" spellcheck="false" placeholder="5f4dcc3b5aa765d61d8327deb882cf99"><div id="hout"></div>`,
-        pass: `<div class="dim">Zufällige Passwörter mit <code>crypto.getRandomValues</code> – nichts verlässt deinen Browser.</div>
+        pass: `<div class="dim">Zufällige Passwörter mit <code>crypto.getRandomValues</code>. Nichts verlässt deinen Browser.</div>
           <label class="chk">Länge <input type="range" id="pl" min="8" max="64" value="20" style="flex:1"><b id="plv">20</b></label>
-          <div class="opbar"><label class="chk"><input type="checkbox" id="pu" checked> A–Z</label><label class="chk"><input type="checkbox" id="pw" checked> a–z</label>
-          <label class="chk"><input type="checkbox" id="pd" checked> 0–9</label><label class="chk"><input type="checkbox" id="ps" checked> !@#…</label><label class="chk"><input type="checkbox" id="pa"> ohne l/1/I/O/0</label></div>
+          <div class="opbar"><label class="chk"><input type="checkbox" id="pu" checked> A bis Z</label><label class="chk"><input type="checkbox" id="pw" checked> a bis z</label>
+          <label class="chk"><input type="checkbox" id="pd" checked> 0 bis 9</label><label class="chk"><input type="checkbox" id="ps" checked> !@#…</label><label class="chk"><input type="checkbox" id="pa"> ohne l/1/I/O/0</label></div>
           <code class="blk" id="pout" style="font-size:16px;margin:10px 0;user-select:all"></code><div class="dim" id="pent"></div>
           <div class="opbar" style="margin-top:8px"><button class="btn" id="pnew">🔄 Neu</button><button class="btn" id="pcopy">📋 Kopieren</button></div>`,
         net: `<div class="dim">IPv4-Subnetzrechner, z. B. <code>192.168.1.37/24</code> oder <code>10.0.0.5 255.255.252.0</code></div>
@@ -59,7 +59,7 @@ window.EXTRA_APPS = window.EXTRA_APPS || {};
               const p = v.split(".");
               if (p.length < 2) throw new Error("Ein JWT besteht aus mindestens 2 Teilen, getrennt durch Punkte");
               const h = JSON.parse(b64u(p[0])), pl = JSON.parse(b64u(p[1])), warns = [], rows = [];
-              if (String(h.alg).toLowerCase() === "none") warns.push("alg=none: Token ohne Signatur – darf nie akzeptiert werden!");
+              if (String(h.alg).toLowerCase() === "none") warns.push("alg=none: Token ohne Signatur, darf nie akzeptiert werden!");
               if (/^HS/i.test(h.alg)) warns.push("HMAC-Algorithmus: Secret muss lang und zufällig sein, sonst per Wörterbuch knackbar.");
               if (!p[2]) warns.push("Keine Signatur vorhanden.");
               const now = Date.now() / 1000;
@@ -95,7 +95,7 @@ window.EXTRA_APPS = window.EXTRA_APPS || {};
             if ($$("#pw").checked) sets.push(strip("abcdefghijklmnopqrstuvwxyz"));
             if ($$("#pd").checked) sets.push(strip("0123456789"));
             if ($$("#ps").checked) sets.push("!@#$%^&*()-_=+[]{};:,.?/");
-            if (!sets.length) { $$("#pout").textContent = "–"; $$("#pent").textContent = "Wähle mindestens eine Zeichengruppe."; return; }
+            if (!sets.length) { $$("#pout").textContent = "-"; $$("#pent").textContent = "Wähle mindestens eine Zeichengruppe."; return; }
             const all = sets.join("");
             const chars = sets.map(s => s[randInt(s.length)]);
             while (chars.length < len) chars.push(all[randInt(all.length)]);
@@ -114,7 +114,7 @@ window.EXTRA_APPS = window.EXTRA_APPS || {};
             try {
               const v = i.value.trim().replace(/\s+/g, " ");
               let ip, bits;
-              if (v.includes("/")) { const [a, n] = v.split("/"); ip = ip2int(a); bits = +n; if (!/^\d+$/.test(n) || bits < 0 || bits > 32) throw new Error("Präfix muss 0–32 sein"); }
+              if (v.includes("/")) { const [a, n] = v.split("/"); ip = ip2int(a); bits = +n; if (!/^\d+$/.test(n) || bits < 0 || bits > 32) throw new Error("Präfix muss 0 bis 32 sein"); }
               else if (v.includes(" ")) { const [a, m] = v.split(" "); ip = ip2int(a); const mm = ip2int(m), inv = (~mm) >>> 0; if ((inv & (inv + 1)) !== 0 && inv !== 0) throw new Error("Ungültige Subnetzmaske"); bits = 32 - Math.round(Math.log2(inv + 1)); }
               else throw new Error("Format: a.b.c.d/n");
               const mask = bits === 0 ? 0 : (~0 << (32 - bits)) >>> 0, net = (ip & mask) >>> 0, bc = (net | ~mask) >>> 0;
@@ -167,7 +167,7 @@ window.EXTRA_APPS = window.EXTRA_APPS || {};
   A.dnslab = {
     title: "DNS Lab", icon: "🌐", group: "Security Lab", w: 620, h: 600,
     render(body) {
-      body.innerHTML = `<div class="pad"><h1>DNS Lab</h1><div class="dim">Echte DNS-Abfragen über <b>Cloudflare DNS-over-HTTPS</b> – dabei geht der Domainname an Cloudflare (<a href="https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/" target="_blank" rel="noopener noreferrer">Datenschutz</a>).</div>
+      body.innerHTML = `<div class="pad"><h1>DNS Lab</h1><div class="dim">Echte DNS-Abfragen über <b>Cloudflare DNS-over-HTTPS</b>. Dabei geht der Domainname an Cloudflare (<a href="https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/" target="_blank" rel="noopener noreferrer">Datenschutz</a>).</div>
         <form id="df" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px"><input class="field" id="dd" value="benedikt-pkr.info" spellcheck="false" style="flex:1;min-width:180px;margin:0" aria-label="Domain">
         <select class="field" id="dt" style="width:auto;margin:0" aria-label="Record-Typ">${Object.keys(TYPES).map(t => `<option>${t}</option>`).join("")}</select>
         <button class="btn" type="submit">Abfragen</button><button class="btn" type="button" id="dmail">✉ Mail-Security-Check</button></form>
@@ -196,18 +196,18 @@ window.EXTRA_APPS = window.EXTRA_APPS || {};
           const keys = sel.filter((s, i) => (dk[i].Answer || []).length);
           const items = []; let score = 0;
           const hasMx = (mx.Answer || []).some(a => a.type === 15);
-          items.push([hasMx ? "ok" : "warn", "MX-Records", hasMx ? "Mailserver vorhanden." : "Keine MX-Records – die Domain empfängt keine Mails (ok, wenn gewollt)."]); if (hasMx) score += 10;
+          items.push([hasMx ? "ok" : "warn", "MX-Records", hasMx ? "Mailserver vorhanden." : "Keine MX-Records. Die Domain empfängt keine Mails (ok, wenn gewollt)."]); if (hasMx) score += 10;
           if (!spf.length) items.push(["bad", "SPF", "Kein SPF-Record: Jeder kann Mails in deinem Namen absenden."]);
-          else if (spf.length > 1) items.push(["bad", "SPF", "Mehrere SPF-Records – das ist ungültig (PermError)."]);
+          else if (spf.length > 1) items.push(["bad", "SPF", "Mehrere SPF-Records. Das ist ungültig (PermError)."]);
           else { const s = txt(spf[0]); const q = (s.match(/([~?+-])all\s*$/) || [])[1];
             if (q === "-") { items.push(["ok", "SPF", "Strikt (-all): nicht gelistete Server werden abgelehnt."]); score += 30; }
             else if (q === "~") { items.push(["warn", "SPF", "Softfail (~all): besser -all verwenden."]); score += 18; }
-            else items.push(["bad", "SPF", "Zu offen (?all / +all / fehlt) – schützt kaum."]); }
-          if (!dmarc.length) items.push(["bad", "DMARC", "Kein DMARC-Record unter _dmarc. – Spoofing wird nicht gemeldet oder blockiert."]);
+            else items.push(["bad", "SPF", "Zu offen (?all / +all / fehlt), schützt kaum."]); }
+          if (!dmarc.length) items.push(["bad", "DMARC", "Kein DMARC-Record unter _dmarc. Spoofing wird nicht gemeldet oder blockiert."]);
           else { const p = (txt(dmarc[0]).match(/\bp=(\w+)/i) || [])[1]?.toLowerCase();
-            if (p === "reject") { items.push(["ok", "DMARC", "Policy reject – gefälschte Mails werden abgewiesen."]); score += 40; }
-            else if (p === "quarantine") { items.push(["ok", "DMARC", "Policy quarantine – verdächtige Mails landen im Spam."]); score += 30; }
-            else { items.push(["warn", "DMARC", "Policy none – nur Monitoring, kein Schutz."]); score += 10; } }
+            if (p === "reject") { items.push(["ok", "DMARC", "Policy reject: gefälschte Mails werden abgewiesen."]); score += 40; }
+            else if (p === "quarantine") { items.push(["ok", "DMARC", "Policy quarantine: verdächtige Mails landen im Spam."]); score += 30; }
+            else { items.push(["warn", "DMARC", "Policy none: nur Monitoring, kein Schutz."]); score += 10; } }
           if (keys.length) { items.push(["ok", "DKIM", `Selector gefunden: ${keys.join(", ")}`]); score += 20; }
           else items.push(["warn", "DKIM", "Keiner der üblichen Selektoren gefunden (kann trotzdem mit eigenem Selector konfiguriert sein)."]);
           const grade = score >= 90 ? "A" : score >= 70 ? "B" : score >= 50 ? "C" : score >= 30 ? "D" : "F";
@@ -235,7 +235,7 @@ window.EXTRA_APPS = window.EXTRA_APPS || {};
       let key = null, salt = null, timer = 0, alive = true, curText = null;
       const lockedUI = (msg = "") => {
         const exists = !!vload();
-        body.innerHTML = `<div class="pad"><h1>Tresor</h1><div class="dim">Eine Notiz, verschlüsselt mit <b>AES-256-GCM</b>. Der Schlüssel wird per PBKDF2 (250 000 Runden) aus deinem Passwort abgeleitet. Alles bleibt in diesem Browser – ohne Passwort gibt es keine Wiederherstellung.</div>
+        body.innerHTML = `<div class="pad"><h1>Tresor</h1><div class="dim">Eine Notiz, verschlüsselt mit <b>AES-256-GCM</b>. Der Schlüssel wird per PBKDF2 (250 000 Runden) aus deinem Passwort abgeleitet. Alles bleibt in diesem Browser. Ohne Passwort gibt es keine Wiederherstellung.</div>
           <form id="vf" style="margin-top:14px"><input class="field" id="v1" type="password" placeholder="${exists ? "Passwort" : "Neues Passwort (mind. 10 Zeichen)"}" autocomplete="off">
           ${exists ? "" : `<input class="field" id="v2" type="password" placeholder="Passwort wiederholen" autocomplete="off">`}
           <button class="btn">${exists ? "🔓 Entsperren" : "🔐 Tresor anlegen"}</button></form><div id="vmsg" style="margin-top:10px;color:#ff5470;min-height:22px">${esc(msg)}</div>

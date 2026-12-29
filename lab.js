@@ -16,14 +16,14 @@ window.EXTRA_APPS.certs = {
         <div class="cert-meta">${meta.map(([k, v]) => `<div><span class="dim">${k}</span> ${esc(v)}</div>`).join("")}</div>
         <p class="dim">${esc(c.note || "")}</p>
         <div>${(c.topics || []).map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
-        ${c.image ? `<a class="cert-img" href="${esc(c.image)}" target="_blank" rel="noopener"><img src="${esc(c.image)}" alt="${esc(`Urkunde ${c.short} – ${c.name}`)}" loading="lazy"></a>` : ""}
+        ${c.image ? `<a class="cert-img" href="${esc(c.image)}" target="_blank" rel="noopener"><img src="${esc(c.image)}" alt="${esc(`Urkunde ${c.short}: ${c.name}`)}" loading="lazy"></a>` : ""}
         ${safeUrl(c.verify) ? `<div class="links" style="margin-top:10px"><a href="${esc(safeUrl(c.verify))}" target="_blank" rel="noopener">✔ Zertifikat verifizieren</a></div>` : ""}</div></article>`;
     }).join("");
     body.innerHTML = `<div class="pad"><h1>Zertifikate</h1><div class="dim">Nachweise, die ich mir erarbeitet habe.</div><div style="margin-top:12px">${rows}</div>
       <h2>Wo ich das anwende</h2>
-      <div class="links"><button class="linkbtn" data-open="projects">📁 Repo Explorer – meine Security-Tools</button>
-      <button class="linkbtn" data-open="ctf">🚩 Mini CTF – selber hacken</button>
-      <button class="linkbtn" data-open="loghunter">🕵 Log Hunter – Angreifer finden</button></div></div>`;
+      <div class="links"><button class="linkbtn" data-open="projects">📁 Repo Explorer: meine Security-Tools</button>
+      <button class="linkbtn" data-open="ctf">🚩 Mini CTF: selber hacken</button>
+      <button class="linkbtn" data-open="loghunter">🕵 Log Hunter: Angreifer finden</button></div></div>`;
   },
 };
 
@@ -54,7 +54,7 @@ window.EXTRA_APPS.hashbreak = {
     const ATK = [["wordlist", "Wortliste"], ["mutate", "Wortliste + Mutationen (Leetspeak, Großschreibung)"], ["append", "Wortliste + Anhang (Jahre/Zahlen)"], ["brute", "Brute-Force (Ziffern, bis 5 Stellen)"]];
     const LV = [
       { name: "Level 1 · Der faule Admin", hint: "Er nimmt, was alle nehmen.", pw: "letmein" },
-      { name: "Level 2 · Der „clevere“ Admin", hint: "Ein Großbuchstabe und ein paar Zeichen ausgetauscht – das war's.", pw: "P@ssw0rd" },
+      { name: "Level 2 · Der „clevere“ Admin", hint: "Ein Großbuchstabe und ein paar Zeichen ausgetauscht, das war's.", pw: "P@ssw0rd" },
       { name: "Level 3 · Das Saison-Passwort", hint: "Jahreszeit plus Jahreszahl. Jeder dritte Nutzer macht das.", pw: "sommer2024" },
       { name: "Level 4 · Die PIN", hint: "Nur Ziffern, höchstens fünf Stück.", pw: "73519" },
     ];
@@ -126,7 +126,7 @@ window.EXTRA_APPS.loghunter = {
     };
     let R = round();
     body.innerHTML = `<div class="pad"><h1>Log Hunter</h1><div class="dim">Der SSH-Server wurde kompromittiert. Finde die IP des Angreifers, der per Brute-Force reingekommen ist, und den übernommenen Account.</div>
-      <input class="field" id="flt" placeholder='Filter (wie grep) – z. B. "Accepted" oder "Failed"' spellcheck="false" style="margin-bottom:6px">
+      <input class="field" id="flt" placeholder='Filter (wie grep), z. B. "Accepted" oder "Failed"' spellcheck="false" style="margin-bottom:6px">
       <div class="dim" id="cnt"></div><pre class="readme" id="log" style="max-height:230px;font-size:11px"></pre>
       <form id="ans" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><input class="field" id="aip" placeholder="IP des Angreifers" style="flex:1;margin:0;min-width:140px"><input class="field" id="aus" placeholder="gehackter User" style="flex:1;margin:0;min-width:120px"><button class="btn">Prüfen</button></form>
       <div id="msg" style="margin-top:8px;min-height:40px"></div></div>`;

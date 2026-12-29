@@ -34,7 +34,7 @@ window.EXTRA_APPS = window.EXTRA_APPS || {};
     title: "Cyber Globe", icon: "🌍", group: "Security Lab", w: 660, h: 640,
     render(body, win) {
       const W = 620, H = 420, R = 170;
-      body.innerHTML = `<div class="pad" style="padding-bottom:8px"><div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px"><h1 style="margin:0">Cyber Globe</h1><span class="tag">SIMULATION – keine echten Angriffe</span></div>
+      body.innerHTML = `<div class="pad" style="padding-bottom:8px"><div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px"><h1 style="margin:0">Cyber Globe</h1><span class="tag">SIMULATION, keine echten Angriffe</span></div>
         <canvas class="game" id="gc" width="${W}" height="${H}" style="width:100%;cursor:grab;margin-top:8px"></canvas>
         <div class="kv" style="margin:8px 0"><span>Events</span><b id="gn">0</b><span>Ziel „Home“ (München)</span><b id="gh">0</b></div>
         <div class="gfeed" id="gf"></div></div>`;
@@ -115,8 +115,8 @@ window.EXTRA_APPS = window.EXTRA_APPS || {};
         const mem = performance.memory ? performance.memory.usedJSHeapSize : null, c = navigator.connection;
         fpsH.push(fps); fpsH.shift(); heapH.push(mem || 0); heapH.shift();
         const cards = [["FPS", fps], ["JS-Heap", mem ? mb(mem) : "n/a"], ["DOM-Knoten", document.getElementsByTagName("*").length], ["Fenster", Object.keys(open).length],
-          ["Netzwerk", navigator.onLine ? (c ? `${c.effectiveType} · ${c.downlink} Mbit/s` : "online") : "offline"], ["Akku", bat ? `${Math.round(bat.level * 100)}%${bat.charging ? " ⚡" : ""}` : "–"],
-          ["CPU-Kerne", navigator.hardwareConcurrency || "–"], ["Modus", settings.lite ? "Performance" : "Standard"]];
+          ["Netzwerk", navigator.onLine ? (c ? `${c.effectiveType} · ${c.downlink} Mbit/s` : "online") : "offline"], ["Akku", bat ? `${Math.round(bat.level * 100)}%${bat.charging ? " ⚡" : ""}` : "-"],
+          ["CPU-Kerne", navigator.hardwareConcurrency || "-"], ["Modus", settings.lite ? "Performance" : "Standard"]];
         $("#ss", body).innerHTML = cards.map(([k, v]) => `<div class="stat"><span>${k}</span><b>${esc(String(v))}</b></div>`).join("");
         g.clearRect(0, 0, 600, 110);
         g.strokeStyle = "rgba(255,255,255,.07)"; for (let y = 0; y <= 110; y += 22) { g.beginPath(); g.moveTo(0, y); g.lineTo(600, y); g.stroke(); }
@@ -125,7 +125,7 @@ window.EXTRA_APPS = window.EXTRA_APPS || {};
         if (mem) line(heapH, Math.max(...heapH) * 1.2 || 1, settings.accent2);
         const rows = Object.entries(open).map(([id, e]) => {
           const hidden = e.win.classList.contains("hidden"), nodes = e.win.getElementsByTagName("*").length;
-          return `<tr><td>${iconHTML(id)} ${esc(APPS[id].title)}</td><td>${hidden ? "minimiert" : e.win.classList.contains("active") ? "aktiv" : "läuft"}</td><td>${e.win.dataset.ws ? "Desktop " + e.win.dataset.ws : "–"}</td><td>${nodes}</td><td><button class="btn" data-kill="${esc(id)}">Beenden</button></td></tr>`;
+          return `<tr><td>${iconHTML(id)} ${esc(APPS[id].title)}</td><td>${hidden ? "minimiert" : e.win.classList.contains("active") ? "aktiv" : "läuft"}</td><td>${e.win.dataset.ws ? "Desktop " + e.win.dataset.ws : "-"}</td><td>${nodes}</td><td><button class="btn" data-kill="${esc(id)}">Beenden</button></td></tr>`;
         });
         $("#st", body).innerHTML = `<tr><th>Name</th><th>Status</th><th>Desktop</th><th>DOM-Knoten</th><th></th></tr>${rows.join("")}`;
       };
@@ -138,16 +138,16 @@ window.EXTRA_APPS = window.EXTRA_APPS || {};
 
   /* ---------- Synthwave-Radio ---------- */
   const STATIONS = [
-    { name: "Neon Drive", bpm: 104, wave: "sawtooth", kind: "drive", chords: [[0, [0, 3, 7]], [-4, [0, 4, 7]], [3, [0, 4, 7]], [-2, [0, 4, 7]]], desc: "Synthwave · 104 BPM · Am – F – C – G" },
-    { name: "Dark Net", bpm: 86, wave: "square", kind: "dark", chords: [[0, [0, 3, 7]], [0, [0, 3, 7]], [-4, [0, 4, 7]], [-5, [0, 4, 7]]], desc: "Dark Techno · 86 BPM · Am – Am – F – E" },
-    { name: "Lo-Fi Terminal", bpm: 72, wave: "triangle", kind: "lofi", chords: [[0, [0, 3, 7, 10]], [5, [0, 3, 7, 10]], [-2, [0, 4, 7, 10]], [3, [0, 4, 7, 11]]], desc: "Lo-Fi · 72 BPM · Am7 – Dm7 – G7 – Cmaj7" },
+    { name: "Neon Drive", bpm: 104, wave: "sawtooth", kind: "drive", chords: [[0, [0, 3, 7]], [-4, [0, 4, 7]], [3, [0, 4, 7]], [-2, [0, 4, 7]]], desc: "Synthwave · 104 BPM · Am, F, C, G" },
+    { name: "Dark Net", bpm: 86, wave: "square", kind: "dark", chords: [[0, [0, 3, 7]], [0, [0, 3, 7]], [-4, [0, 4, 7]], [-5, [0, 4, 7]]], desc: "Dark Techno · 86 BPM · Am, Am, F, E" },
+    { name: "Lo-Fi Terminal", bpm: 72, wave: "triangle", kind: "lofi", chords: [[0, [0, 3, 7, 10]], [5, [0, 3, 7, 10]], [-2, [0, 4, 7, 10]], [3, [0, 4, 7, 11]]], desc: "Lo-Fi · 72 BPM · Am7, Dm7, G7, Cmaj7" },
   ];
   A.radio = {
     title: "Synthwave Radio", icon: "📻", group: "Fun", w: 560, h: 470,
     render(body, win) {
       let st = store.get("radio-st", 0), playing = false, bus = null, an = null, ctx = null, timer = 0, nextT = 0, step = 0, raf = 0, vis = null;
       const hz = n => 110 * Math.pow(2, n / 12);
-      body.innerHTML = `<div class="pad"><h1>Synthwave Radio</h1><div class="dim">Generative Musik – live in deinem Browser synthetisiert, keine Audiodateien.</div>
+      body.innerHTML = `<div class="pad"><h1>Synthwave Radio</h1><div class="dim">Generative Musik, live in deinem Browser synthetisiert, keine Audiodateien.</div>
         <div class="stations" id="rs">${STATIONS.map((s, i) => `<button class="station ${i === st ? "on" : ""}" data-s="${i}"><b>${s.name}</b><small>${s.desc}</small></button>`).join("")}</div>
         <canvas class="game" id="rv" width="520" height="140" style="width:100%;margin-top:10px"></canvas>
         <div class="opbar" style="justify-content:center;margin-top:12px"><button class="btn" id="rp" style="font-size:18px;padding:6px 26px">▶ Abspielen</button></div>
@@ -238,26 +238,26 @@ window.EXTRA_APPS = window.EXTRA_APPS || {};
   /* ---------- BeneBot ---------- */
   const norm = s => s.toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/[^a-z0-9äöü\s.\-+]/g, " ").replace(/\s+/g, " ").trim();
   const HINTS = [
-    "Base64 ist keine Verschlüsselung – die erste CTF-Aufgabe lässt sich mit dem Cipher Lab lösen.",
+    "Base64 ist keine Verschlüsselung. Die erste CTF-Aufgabe lässt sich mit dem Cipher Lab lösen.",
     "Das Cipher Lab kann Base64, Hex und ROT13. Das sind drei Aufgaben auf einmal.",
     "Manche Flags verstecken sich in der Browser-Konsole (F12), sobald du das CTF-Fenster öffnest.",
-    "Das Terminal kann mehr, als es zeigt: probier ls, cat und – nach einem nmap-Scan – nc.",
+    "Das Terminal kann mehr, als es zeigt: probier ls, cat und nach einem nmap-Scan auch nc.",
     "Am Login-Screen zählen die Klassiker: unter „Anderer“ probiert man gern admin mit dem naheliegendsten Passwort.",
-    "Im Datei-Explorer gibt es versteckte Dateien – die Checkbox oben rechts verrät sie.",
+    "Im Datei-Explorer gibt es versteckte Dateien. Die Checkbox oben rechts verrät sie.",
     "Manche Cheats sind älter als das Web: ↑ ↑ ↓ ↓ ← → ← → B A.",
     "Das Terminal reagiert auf gefährliche Befehle … aber nur zum Spaß. Und den Schreibtisch kann man jederzeit neu starten.",
     "Flag 10 gibt es nicht im Browser: Sie wartet auf Benes NFC-Karte. Physischer Zugang schlägt jede Firewall.",
   ];
-  const JOKES = ["Warum nehmen Hacker immer Münzen mit? Weil sie Cookies klauen wollen… und Kleingeld ist auch gut. 🍪", "Es gibt 10 Arten von Menschen: Die, die Binärcode verstehen, und die anderen.", "SQL-Abfrage geht in eine Bar, geht zu zwei Tischen und fragt: „Darf ich mich JOINen?“", "Mein Passwort ist „falsch“ – damit sagt mir der Browser immer: „Dein Passwort ist falsch.“", "Ein Pentester ist jemand, der das Schloss öffnet – mit Erlaubnis. 🔓"];
+  const JOKES = ["Warum nehmen Hacker immer Münzen mit? Weil sie Cookies klauen wollen… und Kleingeld ist auch gut. 🍪", "Es gibt 10 Arten von Menschen: Die, die Binärcode verstehen, und die anderen.", "SQL-Abfrage geht in eine Bar, geht zu zwei Tischen und fragt: „Darf ich mich JOINen?“", "Mein Passwort ist „falsch“, damit sagt mir der Browser immer: „Dein Passwort ist falsch.“", "Ein Pentester ist jemand, der das Schloss öffnet, mit Erlaubnis. 🔓"];
   const TIPS = [
-    "Strg+K öffnet die Suche – damit startest du jede App in Sekunden.",
+    "Strg+K öffnet die Suche. Damit startest du jede App in Sekunden.",
     "Zieh ein Fenster an den linken, rechten oder oberen Rand: es rastet ein (Snap).",
     "Rechtsklick auf den Desktop öffnet das Schnellmenü.",
     "Mit Strg+Alt+1/2/3 wechselst du zwischen virtuellen Desktops.",
     "Das Control Center 🎛 (unten rechts) schaltet Hintergründe, Farben und Sound um.",
     "Im Terminal: dig benedikt-pkr.info fragt echtes DNS ab.",
-    "Das Radio 📻 spielt generative Synthwave – komplett live synthetisiert.",
-    "Der Tresor 🔐 verschlüsselt Notizen mit AES-256 – lokal in deinem Browser.",
+    "Das Radio 📻 spielt generative Synthwave, komplett live synthetisiert.",
+    "Der Tresor 🔐 verschlüsselt Notizen mit AES-256, lokal in deinem Browser.",
     "Du kannst Desktop-Icons per Drag & Drop umsortieren.",
   ];
   window.BENEBOT_TIPS = TIPS;
@@ -287,7 +287,7 @@ window.EXTRA_APPS = window.EXTRA_APPS || {};
     if (has("hintergrund", "wallpaper") && (m = Object.keys(WALLS).find(k => t.split(" ").includes(k)))) { settings.wallpaper = WALLS[m]; applySettings(); achieve("wallpaper"); return `Hintergrund gewechselt: <b>${Wallpaper.labels[WALLS[m]]}</b> 🖼`; }
     if (has("theme", "farbe", "farbschema", "color") && (m = Object.keys(COLORS).find(k => t.split(" ").includes(k)))) { [settings.accent, settings.accent2] = THEME_NAMES[COLORS[m]]; applySettings(); achieve("theme"); return `Farbschema <b>${esc(COLORS[m])}</b> ist aktiv. 🎨`; }
     if (has("sound", "sounds", "ton", "audio")) { if (has("aus", "stumm", "off", "leise")) { settings.sound = false; applySettings(); return "Sounds sind jetzt aus. 🔇"; } if (has("an", "ein", "on")) { settings.sound = true; applySettings(); sfx("notify"); return "Sounds sind an. 🔊"; } }
-    if (has("performance", "lite", "ruckelt", "langsam")) { settings.lite = !has("aus", "off", "normal"); applySettings(); return settings.lite ? "⚡ Performance-Modus an: kein Blur, keine Animationen." : "Performance-Modus aus – volle Optik." ; }
+    if (has("performance", "lite", "ruckelt", "langsam")) { settings.lite = !has("aus", "off", "normal"); applySettings(); return settings.lite ? "⚡ Performance-Modus an: kein Blur, keine Animationen." : "Performance-Modus aus, volle Optik." ; }
     if (has("sperr", "lock")) { setTimeout(lockScreen, 500); return "Ich sperre den Bildschirm … 🔒"; }
     if (has("uhr", "uhrzeit", "wie spaet")) return `Es ist <b>${new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })}</b> Uhr.`;
     if (has("witz", "joke", "lustig")) return esc(pick(JOKES));
@@ -296,7 +296,7 @@ window.EXTRA_APPS = window.EXTRA_APPS || {};
     // Wissen
     if (has("ewptx", "ecir", "zertifi", "cert", "certified")) {
       const all = PROFILE.certs || [], hit = all.filter(c => t.includes(c.short.toLowerCase()));
-      return `${(hit.length ? hit : all).map(c => `🏅 <b>${esc(c.short)}</b> – ${esc(c.name)} (${esc(c.issuer)}). ${esc(c.note || "")}`).join("<br>")} <br>${btn("certs", "Zertifikate ansehen")}`;
+      return `${(hit.length ? hit : all).map(c => `🏅 <b>${esc(c.short)}</b>: ${esc(c.name)} (${esc(c.issuer)}). ${esc(c.note || "")}`).join("<br>")} <br>${btn("certs", "Zertifikate ansehen")}`;
     }
     if (has("bene guard", "bene-guard", "vs code", "vscode", "extension")) { const h = PROFILE.highlights.find(x => x.name === "bene-guard"); return `🛡 <b>bene-guard</b>: ${esc(h.desc)} <br><a href="${esc(h.url)}" target="_blank" rel="noopener noreferrer">→ ansehen</a>`; }
     if (has("npm scanner", "npm-scanner", "scanner", "cve")) { const h = PROFILE.highlights.find(x => x.name === "bene-npm-scanner"); return `🔎 <b>bene-npm-scanner</b>: ${esc(h.desc)} <br><a href="${esc(h.url)}" target="_blank" rel="noopener noreferrer">→ ausprobieren</a>`; }
@@ -305,18 +305,18 @@ window.EXTRA_APPS = window.EXTRA_APPS || {};
       const sec = REPOS.filter(isSec).slice(0, 4).map(r => btn("repo:" + r.name, r.name)).join(" ");
       return `Ich zeige dir Benes Arbeit: ${REPOS.length || "viele"} öffentliche Repos, jedes ist eine App auf dem Desktop. Security-Highlights: ${sec || "(lädt noch)"}<br>${btn("projects", "Repo Explorer")} ${btn("about", "Highlights")}`;
     }
-    if (has("skill", "kann er", "faehig", "kenntnis", "stack", "technolog")) return `Bene kommt aus der Entwicklung (${esc((PROFILE.stack["Frontend"] || []).slice(0, 3).join(", "))}, Python …) und arbeitet heute als <b>Cybersecurity Consultant</b>: Web-App-Pentesting, CVE-Analyse, Supply-Chain-Security, Threat Modeling. ${btn("about", "Profil & Tech-Stack")}`;
+    if (has("skill", "kann er", "faehig", "kenntnis", "stack", "technolog")) return `Bene kommt aus der Entwicklung (${esc((PROFILE.stack["Frontend"] || []).slice(0, 3).join(", "))}, Python …) und arbeitet heute als <b>Cybersecurity Consultant</b>. Seine Bereiche: ${PROFILE.skills.map(s => esc(s.name)).join(", ")}. ${btn("about", "Profil & Tech-Stack")}`;
     if (has("kontakt", "erreich", "mail", "linkedin", "melden", "schreib", "anfrage", "hire", "einstell", "job", "zusammenarbeit")) return `Am besten erreichst du Bene über <a href="${esc(PROFILE.links[1].url)}" target="_blank" rel="noopener noreferrer">LinkedIn</a> oder seine <a href="${esc(PROFILE.links[2].url)}" target="_blank" rel="noopener noreferrer">Website</a>. ${btn("contact", "Alle Links")}`;
     if (has("wo wohn", "standort", "bayern", "wo bist", "ort ")) return `📍 ${esc(PROFILE.location)}.`;
-    if (has("wer ist bene", "ueber bene", "ueber ihn", "wer bist du", "wer ist das", "vorstell", "about")) return `Das ist das Portfolio von <b>${esc(PROFILE.name)}</b> – ${esc(PROFILE.tagline)}. Ich bin BeneBot, ein kleiner Assistent ohne Cloud-KI: alles regelbasiert und lokal. ${btn("about", "Über mich")}`;
-    if (has("datenschutz", "tracking", "cookie", "sicher", "daten ")) return "🔒 BeneOS hat kein Tracking, keine Cookies und keinen Server-Code. Notizen/Einstellungen liegen nur in deinem Browser. Das DNS Lab sendet Domainnamen an Cloudflare (das steht dort dabei), sonst verlässt nichts den Tab. Der Tresor verschlüsselt lokal mit AES-256-GCM.";
-    if (has("technik", "gebaut", "framework", "wie funktioniert", "programmiert", "open source", "quellcode")) return `BeneOS ist reines HTML/CSS/JavaScript – kein Framework, kein Build. Canvas-Hintergründe, Web-Audio-Synthese, Service Worker. Quellcode: <a href="https://github.com/${esc(PROFILE.user)}/BeneOS" target="_blank" rel="noopener noreferrer">GitHub</a> (MIT).`;
+    if (has("wer ist bene", "ueber bene", "ueber ihn", "wer bist du", "wer ist das", "vorstell", "about")) return `Das ist das Portfolio von <b>${esc(PROFILE.name)}</b>, ${esc(PROFILE.tagline)}. Ich bin BeneBot, ein kleiner Assistent ohne Cloud-KI: alles regelbasiert und lokal. ${btn("about", "Über mich")}`;
+    if (has("datenschutz", "tracking", "cookie", "sicher", "daten ")) return "🔒 BeneOS hat kein Tracking und setzt keine Cookies. Notizen und Einstellungen liegen nur in deinem Browser, der Tresor verschlüsselt lokal mit AES-256-GCM. Nach außen gehen: die Repo-Liste von GitHub, Domainnamen aus dem DNS Lab an Cloudflare und auf den NFC-Seiten ein Besuchszähler. Alles dazu steht im <a href=\"https://benedikt-pkr.info/privacy-policy\" target=\"_blank\" rel=\"noopener\">Datenschutz</a>.";
+    if (has("technik", "gebaut", "framework", "wie funktioniert", "programmiert", "open source", "quellcode")) return `BeneOS ist reines HTML, CSS und JavaScript, ganz ohne Framework. Canvas-Hintergründe, Web-Audio-Synthese, Service Worker. Quellcode: <a href="https://github.com/${esc(PROFILE.user)}/BeneOS" target="_blank" rel="noopener noreferrer">GitHub</a> (MIT).`;
     if (has("shortcut", "tastenkuerzel", "kuerzel", "tastatur")) return "⌨ <b>Strg+K</b> Suche · <b>Alt+W</b> Fenster schließen · <b>Alt+M</b> minimieren · <b>Strg+Alt+1/2/3</b> Desktops · <b>Strg+Alt+O</b> Übersicht · <b>Esc</b> Menüs schließen · Fenster an den Rand ziehen = Snap.";
     if (has("spiel", "spiele", "game", "games", "langweilig", "zocken")) return `Spielen? ${btn("tetris", "Tetris")} ${btn("mines", "Minesweeper")} ${btn("snake", "Snake")} ${btn("defender", "Packet Defender")} ${btn("typing", "Hacker Typing")}`;
     if (has("tools", "toolbox", "werkzeug", "security lab", "security-tools")) return `Das Security Lab: ${btn("toolbox", "Toolbox")} ${btn("dnslab", "DNS Lab")} ${btn("vault", "Tresor")} ${btn("cipher", "Cipher Lab")} ${btn("passlab", "Password Lab")} ${btn("hashbreak", "Hash Breaker")} ${btn("loghunter", "Log Hunter")} ${btn("globe", "Cyber Globe")}`;
-    if (has("musik", "radio", "song")) return `Musik gibt's im ${btn("radio", "Synthwave Radio")} – live synthetisiert. 🎧`;
+    if (has("musik", "radio", "song")) return `Musik gibt's im ${btn("radio", "Synthwave Radio")}, live synthetisiert. 🎧`;
     if (has("danke", "thx", "thanks", "super", "cool", "geil")) return "Gern geschehen! 😎";
-    if (has("hallo", "hi", "hey", "moin", "servus", "guten")) return "Hallo! 👋 Ich bin BeneBot. Frag mich nach Bene, seinen Projekten, seinen Zertifikaten – oder sag mir, was ich öffnen oder umstellen soll.";
+    if (has("hallo", "hi", "hey", "moin", "servus", "guten")) return "Hallo! 👋 Ich bin BeneBot. Frag mich nach Bene, seinen Projekten, seinen Zertifikaten oder sag mir, was ich öffnen oder umstellen soll.";
     if (has("hilfe", "help", "was kannst", "befehle", "funktion")) return `Ich kann: <br>• <b>Fragen beantworten</b> (Bene, Skills, Zertifikate, Projekte, Kontakt)<br>• <b>Apps öffnen</b> („öffne Tetris“)<br>• <b>Einstellungen ändern</b> („Hintergrund aurora“, „Theme pink“, „Sound aus“)<br>• <b>CTF-Hinweise</b> geben, Witze erzählen, Tipps geben, den Bildschirm sperren.`;
     return `Hm, da bin ich überfragt. 🤔 Versuch es mit „Wer ist Bene?“, „Zeig mir die Security-Tools“ oder „Öffne das Terminal“.`;
   }
@@ -336,7 +336,7 @@ window.EXTRA_APPS = window.EXTRA_APPS || {};
       const send = text => { text = text.trim().slice(0, 300); if (!text) return; add("me", text, true); sfx("click"); reply(text); };
       $("#cf", body).onsubmit = e => { e.preventDefault(); send(input.value); input.value = ""; };
       $("#cs", body).onclick = e => { const c = e.target.closest(".chip"); if (c) send(c.textContent); };
-      add("bot", `Hi, ich bin <b>BeneBot</b> 🤖 – dein Guide durch BeneOS. Frag mich nach Bene, seinen Projekten oder Zertifikaten, oder sag mir, was ich öffnen soll.`);
+      add("bot", `Hi, ich bin <b>BeneBot</b> 🤖, dein Guide durch BeneOS. Frag mich nach Bene, seinen Projekten oder Zertifikaten, oder sag mir, was ich öffnen soll.`);
       setTimeout(() => input.focus(), 50);
     },
   };

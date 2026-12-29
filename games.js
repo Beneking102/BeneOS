@@ -19,7 +19,7 @@ window.EXTRA_APPS = window.EXTRA_APPS || {};
 
   /* ---------- Gemeinsames Game-UI ---------- */
   function gameUI(body, o = {}) {
-    body.innerHTML = `<div class="gm"><div class="gm-hud">${(o.hud || []).map(([k, l]) => `<div class="pill" data-k="${k}"><small>${esc(l)}</small><b>–</b></div>`).join("")}</div>
+    body.innerHTML = `<div class="gm"><div class="gm-hud">${(o.hud || []).map(([k, l]) => `<div class="pill" data-k="${k}"><small>${esc(l)}</small><b>-</b></div>`).join("")}</div>
       <div class="gm-stage"><div class="gm-in"></div><div class="gm-ov" hidden></div></div><div class="gm-ctl"></div><div class="gm-foot">${esc(o.hint || "")}</div></div>`;
     const root = body.firstElementChild, ov = $(".gm-ov", root), ctl = $(".gm-ctl", root), hud = $(".gm-hud", root);
     return {
@@ -265,7 +265,7 @@ window.EXTRA_APPS = window.EXTRA_APPS || {};
         grid.innerHTML = cells.map((_, i) => `<button class="cell" data-i="${i}" aria-label="Feld"></button>`).join("");
         $("#mface", ui.root).textContent = "🙂 Neu"; hudAll(); render();
       };
-      const hudAll = () => { ui.hud("mines", M - flags); ui.hud("time", secs); ui.hud("best", bestT() ? bestT() + "s" : "–"); };
+      const hudAll = () => { ui.hud("mines", M - flags); ui.hud("time", secs); ui.hud("best", bestT() ? bestT() + "s" : "-"); };
       const place = safe => { const ban = new Set([safe, ...nb(safe)]); let n = 0; while (n < M) { const i = rnd(R * C); if (!cells[i].mine && !ban.has(i)) { cells[i].mine = true; n++; } } cells.forEach((c, i) => { c.n = nb(i).filter(j => cells[j].mine).length; }); };
       const render = () => {
         const b = grid.children;
@@ -315,7 +315,7 @@ window.EXTRA_APPS = window.EXTRA_APPS || {};
       let P, parts, pops, hp, score, combo, maxCombo, t, spawn, state = "idle", flash = 0, shake = 0, emp = 0, raf = 0, last = 0;
       const hudAll = () => { ui.hud("score", score); ui.hud("combo", "×" + Math.min(5, 1 + Math.floor(combo / 4))); ui.hud("hp", hp + "%"); ui.hud("best", best.get("defender")); };
       const reset = () => { P = []; parts = []; pops = []; hp = 100; score = 0; combo = 0; maxCombo = 0; t = 0; spawn = .4; flash = shake = emp = 0; hudAll(); };
-      const menu = () => { state = "idle"; reset(); ui.overlay({ badge: "PACKET DEFENDER", title: "Verteidige den Core", list: ["Bösartige Pakete (pink) anklicken → blocken", "Legitime Pakete (cyan) durchlassen", "Combos erhöhen den Multiplikator – ab Combo 8 gibt es einen EMP"], buttons: [{ label: "▶ Start", primary: true, fn: start }] }); };
+      const menu = () => { state = "idle"; reset(); ui.overlay({ badge: "PACKET DEFENDER", title: "Verteidige den Core", list: ["Bösartige Pakete (pink) anklicken → blocken", "Legitime Pakete (cyan) durchlassen", "Combos erhöhen den Multiplikator, ab Combo 8 gibt es einen EMP"], buttons: [{ label: "▶ Start", primary: true, fn: start }] }); };
       const start = () => { reset(); ui.hide(); state = "run"; };
       const over = () => { state = "over"; sfx("gameover"); const isNew = best.set("defender", score); if (score >= 150) achieve("defender"); hudAll(); ui.overlay({ badge: isNew && score ? "🏆 NEUER REKORD" : "BREACHED", title: `${score} Punkte`, sub: `Längste Combo: ${maxCombo}`, buttons: [{ label: "↻ Nochmal", primary: true, fn: start }] }); };
       const burst = (x, y, col, n = 16) => { for (let i = 0; i < n; i++) { const a = Math.random() * 6.28, v = 60 + Math.random() * 160; parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: 1, col }); } };
@@ -357,7 +357,7 @@ window.EXTRA_APPS = window.EXTRA_APPS || {};
         });
         parts.forEach(p => { g.globalAlpha = clamp(p.l, 0, 1); g.fillStyle = p.col; g.fillRect(p.x - 2, p.y - 2, 4, 4); }); g.globalAlpha = 1;
         pops.forEach(p => { g.globalAlpha = clamp(p.l, 0, 1); g.fillStyle = p.bad ? "#ff5470" : "#39ff88"; g.font = "bold 15px monospace"; g.textAlign = "center"; g.fillText(p.txt, p.x, p.y - (1 - p.l) * 26); }); g.globalAlpha = 1;
-        if (state === "run" && combo >= 8 && emp <= 0) { g.fillStyle = "#00f0ff"; g.font = "bold 13px monospace"; g.textAlign = "left"; g.fillText("EMP bereit – Leertaste / Taste", 12, H - 12); }
+        if (state === "run" && combo >= 8 && emp <= 0) { g.fillStyle = "#00f0ff"; g.font = "bold 13px monospace"; g.textAlign = "left"; g.fillText("EMP bereit: Leertaste / Taste", 12, H - 12); }
         g.restore();
       };
       const loop = ts => {
@@ -400,7 +400,7 @@ window.EXTRA_APPS = window.EXTRA_APPS || {};
       const stats = () => {
         const v = inp.value; let ok = 0; for (let i = 0; i < v.length; i++) if (v[i] === text[i]) ok++;
         const t = startT ? (performance.now() - startT) / 1000 : 0;
-        ui.hud("wpm", t > .8 ? Math.round(ok / 5 / (t / 60)) : 0); ui.hud("acc", v.length ? Math.round(ok / v.length * 100) + "%" : "100%"); ui.hud("time", t.toFixed(1) + "s"); ui.hud("best", best.get("typing") || "–");
+        ui.hud("wpm", t > .8 ? Math.round(ok / 5 / (t / 60)) : 0); ui.hud("acc", v.length ? Math.round(ok / v.length * 100) + "%" : "100%"); ui.hud("time", t.toFixed(1) + "s"); ui.hud("best", best.get("typing") || "-");
         return { ok, t, v };
       };
       const paint = () => {
@@ -415,7 +415,7 @@ window.EXTRA_APPS = window.EXTRA_APPS || {};
       };
       const finish = () => {
         done = true; inp.disabled = true; const { ok, t } = stats(), wpm = Math.round(ok / 5 / (t / 60)), acc = Math.round(ok / text.length * 100);
-        const isNew = acc >= 90 && best.set("typing", wpm); ui.hud("best", best.get("typing") || "–");
+        const isNew = acc >= 90 && best.set("typing", wpm); ui.hud("best", best.get("typing") || "-");
         const rate = wpm >= 80 ? "Script-Kiddie? Eher Elite-Hacker ⚡" : wpm >= 55 ? "Sehr schnell 🔥" : wpm >= 35 ? "Solide 👍" : "Weiter üben ⌨";
         sfx(acc >= 90 ? "success" : "error"); if (wpm >= 30 && acc >= 90) achieve("typist");
         ui.overlay({ badge: isNew ? "🏆 NEUER REKORD" : "GESCHAFFT", title: `${wpm} WPM · ${acc}%`, sub: rate, buttons: [{ label: "↻ Nächster Text", primary: true, fn: load }] });
@@ -434,15 +434,15 @@ window.EXTRA_APPS = window.EXTRA_APPS || {};
   const QS = [
     { t: "url", v: "https://paypal.com.secure-login.xyz/verify", p: true, why: "Die echte Domain steht direkt vor dem ersten „/“: secure-login.xyz. „paypal.com“ ist nur eine Subdomain davor.", tells: ["Domain am Ende lesen", "Unbekannte TLD .xyz", "„verify“-Pfad als Köder"] },
     { t: "url", v: "https://accounts.google.com/signin", p: false, why: "Echte Google-Subdomain, HTTPS und passender Pfad.", tells: ["Domain endet auf google.com", "HTTPS"] },
-    { t: "url", v: "https://arnazon-support.com/refund", p: true, why: "Typosquatting: „arnazon“ statt „amazon“ – r + n sieht aus wie m.", tells: ["Buchstaben-Trick rn → m", "„support“ in einer fremden Domain"] },
+    { t: "url", v: "https://arnazon-support.com/refund", p: true, why: "Typosquatting: „arnazon“ statt „amazon“: r + n sieht aus wie m.", tells: ["Buchstaben-Trick rn → m", "„support“ in einer fremden Domain"] },
     { t: "url", v: "https://github.com/login", p: false, why: "Echte Domain github.com mit typischem Login-Pfad.", tells: ["Domain exakt github.com"] },
-    { t: "mail", from: "support@micros0ft-security.com", subj: "Dein Konto wird in 24 Stunden gesperrt!", body: "Wir haben ungewöhnliche Aktivitäten festgestellt. Bestätige sofort dein Passwort, sonst verlierst du den Zugriff.", p: true, why: "Eine Null statt „o“ in der Absenderdomain, dazu Zeitdruck und Drohung – klassisches Phishing.", tells: ["micr0soft mit Null", "Zeitdruck + Drohung", "Aufforderung, Passwort zu bestätigen"] },
+    { t: "mail", from: "support@micros0ft-security.com", subj: "Dein Konto wird in 24 Stunden gesperrt!", body: "Wir haben ungewöhnliche Aktivitäten festgestellt. Bestätige sofort dein Passwort, sonst verlierst du den Zugriff.", p: true, why: "Eine Null statt „o“ in der Absenderdomain, dazu Zeitdruck und Drohung, klassisches Phishing.", tells: ["micr0soft mit Null", "Zeitdruck + Drohung", "Aufforderung, Passwort zu bestätigen"] },
     { t: "url", v: "https://login.microsoftonline.com", p: false, why: "Das ist der echte Microsoft-Login-Host.", tells: ["Domain microsoftonline.com gehört Microsoft"] },
     { t: "url", v: "http://192.168.0.5/bank/login.php?redirect=paypal", p: true, why: "Kein HTTPS, nackte IP statt Domain und ein verdächtiger Redirect-Parameter.", tells: ["http statt https", "IP-Adresse statt Domain", "redirect-Parameter"] },
-    { t: "mail", from: "noreply@github.com", subj: "Neuer Login von unbekanntem Gerät", body: "Wir haben eine Anmeldung von einem neuen Gerät bemerkt. Du musst nichts anklicken – prüfe in deinen Kontoeinstellungen unter „Sicherheit“.", p: false, why: "Absender passt, keine Panik-Mache, keine Link-Aufforderung. Trotzdem nie über Mail-Links einloggen.", tells: ["Kein Link, kein Zeitdruck", "Verweis auf Einstellungen statt Button"] },
+    { t: "mail", from: "noreply@github.com", subj: "Neuer Login von unbekanntem Gerät", body: "Wir haben eine Anmeldung von einem neuen Gerät bemerkt. Du musst nichts anklicken. Prüfe in deinen Kontoeinstellungen unter „Sicherheit“.", p: false, why: "Absender passt, keine Panik-Mache, keine Link-Aufforderung. Trotzdem nie über Mail-Links einloggen.", tells: ["Kein Link, kein Zeitdruck", "Verweis auf Einstellungen statt Button"] },
     { t: "url", v: "https://xn--pypal-4ve.com/login", p: true, why: "„xn--“ ist Punycode: ein Homograph-Angriff mit Sonderzeichen, die wie „paypal“ aussehen.", tells: ["xn-- am Anfang", "Domain sieht fast echt aus"] },
     { t: "url", v: "https://www.sparkasse.de/privatkunden.html", p: false, why: "Offizielle Domain der Sparkasse.", tells: ["Domain sparkasse.de", "HTTPS"] },
-    { t: "mail", from: "Paket-Service <info@dhl-zustellung.top>", subj: "Zustellung fehlgeschlagen – 1,99 € Gebühr", body: "Dein Paket konnte nicht zugestellt werden. Begleiche die Gebühr von 1,99 € über den Link, um eine Rücksendung zu verhindern.", p: true, why: "Kleine Gebühr als Köder, fremde Domain (.top), Zeitdruck. Echte Zusteller verlangen keine Zahlung per Mail-Link.", tells: ["Domain dhl-zustellung.top", "Kleine Gebühr", "Link zur Zahlung"] },
+    { t: "mail", from: "Paket-Service <info@dhl-zustellung.top>", subj: "Zustellung fehlgeschlagen: 1,99 € Gebühr", body: "Dein Paket konnte nicht zugestellt werden. Begleiche die Gebühr von 1,99 € über den Link, um eine Rücksendung zu verhindern.", p: true, why: "Kleine Gebühr als Köder, fremde Domain (.top), Zeitdruck. Echte Zusteller verlangen keine Zahlung per Mail-Link.", tells: ["Domain dhl-zustellung.top", "Kleine Gebühr", "Link zur Zahlung"] },
     { t: "url", v: "https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/verbraucherinnen-und-verbraucher_node.html", p: false, why: "Offizielle Domain des BSI (bund.de), HTTPS und plausibler Pfad.", tells: ["Domain endet auf bund.de"] },
   ];
   A.phish = {
@@ -479,7 +479,7 @@ window.EXTRA_APPS = window.EXTRA_APPS || {};
       const next = () => { if (!answered) return; i++; if (i >= Q.length) return end(); show(); };
       const end = () => {
         state = "over"; const ok = Q.length - wrongs.length, isNew = best.set("phish", score); if (ok === Q.length) achieve("phish"); hudAll();
-        const grade = ok === Q.length ? "Security-Profi 🛡" : ok >= 9 ? "Sehr aufmerksam 👀" : ok >= 6 ? "Solide – bleib wachsam" : "Mehr üben!";
+        const grade = ok === Q.length ? "Security-Profi 🛡" : ok >= 9 ? "Sehr aufmerksam 👀" : ok >= 6 ? "Solide, bleib wachsam" : "Mehr üben!";
         ui.overlay({ badge: isNew && score ? "🏆 NEUER REKORD" : "ERGEBNIS", title: `${ok}/${Q.length} richtig · ${score} Punkte`, sub: `${grade} · Längster Streak: ${maxStreak}`, list: wrongs.length ? ["Zum Nachlesen: " + wrongs.slice(0, 3).map(w => w.why.split(".")[0]).join(" · ")] : null, buttons: [{ label: "↻ Nochmal", primary: true, fn: menu }] });
       };
       const onKey = e => {

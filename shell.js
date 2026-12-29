@@ -199,8 +199,9 @@
         <h2>Tastenkürzel &amp; Gesten</h2>
         <div class="kv"><span>Strg + K</span><b>Suche öffnen</b><span>Alt + W / Alt + M</span><b>Fenster schließen / minimieren</b><span>Esc</span><b>Menüs schließen</b>
         <span>Fenster an Rand ziehen</span><b>Snap (links, rechts, oben = maximieren)</b><span>Doppelklick Titelleiste</span><b>Maximieren</b><span>Rechtsklick Desktop</span><b>Kontextmenü</b><span>Klick auf Uhr</span><b>Kalender</b></div>
-        <h2>Technik</h2><p>Reines HTML, CSS und JavaScript – ohne Framework und ohne Build-Schritt. Canvas-Hintergründe, Web-Audio-Synthese, Service Worker, strikte Content-Security-Policy. Alles läuft lokal im Browser, es gibt kein Tracking.</p>
-        <div class="links" style="grid-auto-flow:column"><a href="https://github.com/${esc(PROFILE.user)}/BeneOS" target="_blank" rel="noopener noreferrer">⌘ Quellcode</a><a href="https://github.com/${esc(PROFILE.user)}/BeneOS/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">📄 Lizenz</a></div></div>`;
+        <h2>Technik</h2><p>Reines HTML, CSS und JavaScript, ohne Framework. Canvas-Hintergründe, Web-Audio-Synthese, Service Worker, strikte Content-Security-Policy. Deine Daten bleiben im Browser, es gibt kein Tracking.</p>
+        <div class="links" style="grid-auto-flow:column"><a href="https://github.com/${esc(PROFILE.user)}/BeneOS" target="_blank" rel="noopener noreferrer">⌘ Quellcode</a><a href="https://github.com/${esc(PROFILE.user)}/BeneOS/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">📄 Lizenz</a></div>
+        <div class="legal">${LEGAL.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("")}</div></div>`;
       const si = $("#si", body);
       const draw = () => {
         const up = Math.floor((performance.now() - t0) / 1000);

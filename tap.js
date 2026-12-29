@@ -94,7 +94,7 @@
     const res = await visit;
     $("#count").textContent = res && res.count ? "#" + res.count : "#?";
     if (via === "card") $("#linked").hidden = false;
-    if (id) $("#modelnote").textContent = " und deinem Gerätetyp – den holt Benes App einmal ab, danach ist er gelöscht";
+    if (id) $("#modelnote").textContent = ". Deinen Gerätetyp holt Benes App einmal ab, danach wird er gelöscht";
     if (res && res.flag) {
       $("#flagcard").hidden = false; $("#flag").textContent = res.flag;
       try { // Erfolg wird beim nächsten BeneOS-Start freigeschaltet

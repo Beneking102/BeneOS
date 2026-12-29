@@ -234,7 +234,7 @@
     try { if (lock) lock.release(); } catch {}
     try { if (document.fullscreenElement) await document.exitFullscreen(); } catch {}
     reveal("War alles Fake.",
-      "Deine Kamera, deine Kontakte, deine Fotos – nichts davon wurde angefasst, nichts hochgeladen, nichts gespeichert. Es waren nur bunte Kästchen, Krach und Gerüttel in deinem Browser.",
+      "Deine Kamera, deine Kontakte, deine Fotos: Nichts davon wurde angefasst, nichts hochgeladen, nichts gespeichert. Es waren nur bunte Kästchen, Krach und Gerüttel in deinem Browser.",
       "Echte Schadsoftware macht genau keinen Lärm. Wenn dein Handy so eine Show abzieht, ist es harmlos. Gefährlich ist das, was du nicht merkst.");
   }
 

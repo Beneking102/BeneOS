@@ -4,15 +4,16 @@
 const PROFILE = {
   user: "Beneking102",                       // GitHub-User: alle öffentlichen Repos werden automatisch Apps
   name: "Benedikt Pankratz",
-  tagline: "Cybersecurity Consultant · Full-Stack Developer",
+  tagline: "Cybersecurity Consultant mit Entwickler-Hintergrund",
   location: "Bayern, Deutschland",
-  bio: "Ich komme aus der Entwicklung und mache jetzt Cybersecurity: Schwachstellen finden, Supply-Chain absichern, Web-Apps auf Herz und Nieren testen. Dieses OS läuft komplett im Browser. Jede App auf dem Desktop ist eines meiner öffentlichen GitHub-Repos – automatisch live geladen.",
-  skills: [                                  // Fokus-Bereiche, Prozente nach Gefühl anpassen
-    ["Web-App-Pentesting", 75],
-    ["Vulnerability / CVE-Analyse", 70],
-    ["Supply-Chain Security", 65],
-    ["Threat Modeling (STRIDE)", 55],
-    ["TypeScript / Python", 75],
+  bio: "Ich komme aus der Entwicklung und mache jetzt Cybersecurity: Schwachstellen finden, Supply-Chain absichern, Web-Apps auf Herz und Nieren testen. Dieses OS läuft komplett im Browser. Jede App auf dem Desktop ist eines meiner öffentlichen GitHub-Repos, automatisch live geladen.",
+  // Bewusst ohne Prozentwerte: proof nennt ein Zertifikat oder ein eigenes Tool, das den Bereich belegt
+  skills: [
+    { name: "Erkennung & Monitoring", topics: ["SIEM", "EDR", "Wazuh", "Splunk", "Sigma"], proof: "eCIR" },
+    { name: "Incident Response & Forensik", topics: ["PCAP-Analyse", "Wireshark", "Velociraptor", "MITRE ATT&CK"], proof: "eCIR" },
+    { name: "Web-App- & API-Pentesting", topics: ["OWASP Top 10", "Burp Suite", "SQLi & XSS", "SSRF", "OAuth & JWT"], proof: "eWPTX" },
+    { name: "Schwachstellen & Supply Chain", topics: ["CVE-Analyse", "OSV", "npm", "Versionsprüfung"], proof: "pkgsnitch" },
+    { name: "Threat Modeling & Härtung", topics: ["STRIDE", "Security-Header", "CSP", "TLS"], proof: "bene-guard" },
   ],
   // Zertifikate (neuestes zuerst): leere Felder (date, expires, id, verify, image) werden einfach nicht angezeigt
   certs: [
@@ -42,14 +43,16 @@ const PROFILE = {
     },
   ],
   highlights: [                              // Spotlight-Projekte (Texte aus meinem GitHub-Profil)
+    { name: "pkgsnitch", desc: "Rust-CLI für sichere Paket-Updates: zeigt, was eine neue npm- oder PyPI-Version beim Installieren und Importieren tut, was die alte nicht getan hat.", tags: ["Rust", "CLI", "Supply Chain"], url: "https://github.com/Beneking102/pkgsnitch" },
     { name: "bene-guard", desc: "VS-Code-Extension als Echtzeit-Security-Assistent: scannt npm-Abhängigkeiten per OSV auf CVEs, prüft Security-Header (Next.js, Vercel, Netlify, Helmet), erzeugt STRIDE-Threat-Models und bewertet Projekte von A+ bis F.", tags: ["TypeScript", "VS Code API", "OSV", "OWASP", "STRIDE"], url: "https://bene-guard-showcase.vercel.app" },
     { name: "bene-npm-scanner", desc: "NPM-Dependency-CVE-Scanner: package.json einfügen und einen vollständigen Schwachstellenbericht über OSV.dev erhalten. Kein Login, keine Speicherung, kein Tracking.", tags: ["Next.js", "TypeScript", "OSV.dev"], url: "https://bene-npm-scanner.vercel.app" },
-    { name: "Benedictum", desc: "Eine lateinische Esoterik-Programmiersprache, deren Quelltext wie ein Gebet klingt. 14 Befehle, Turing-vollständig, in C99 geschrieben – mit Tape-Debugger, Tokenizer und Python-Interpreter.", tags: ["C99", "Esolang", "MIT"], url: "https://esolangs.org/wiki/Benedictum" },
+    { name: "Benedictum", desc: "Eine lateinische Esoterik-Programmiersprache, deren Quelltext wie ein Gebet klingt. 14 Befehle, Turing-vollständig, in C99 geschrieben, mit Tape-Debugger, Tokenizer und Python-Interpreter.", tags: ["C99", "Esolang", "MIT"], url: "https://esolangs.org/wiki/Benedictum" },
+    { name: "Procgen Maps", desc: "Blender-Add-on, das in Sekunden ganze Städte erzeugt: Straßen, Gebäude, Fluss, Gelände und Dungeons, mit Export als glTF, FBX oder USDZ.", tags: ["Python", "Blender", "glTF"], url: "https://github.com/Beneking102/bene-proggen-maps" },
     { name: "bene-ui", desc: "Security-themed React-Komponentenbibliothek für Dashboards, Scanner und Threat-Visualisierung.", tags: ["React", "UI", "npm"], url: "https://bene-ui.vercel.app" },
     { name: "bene-design-fonts", desc: "Zwei selbst gebaute Schriften: BeneHack (eckig, kondensiert, cyber) und BeneComic (verspielt). Mit Tailwind-Plugin und React-Komponente.", tags: ["fonttools", "React", "Tailwind"], url: "https://bene-design-font-preview.vercel.app" },
     { name: "ChromaForge", desc: "Design-Plattform für Farbpaletten und Themes mit Farbtheorie-Tools und Palette-Generator.", tags: ["Color Theory", "UI/UX"], url: "https://chromaforge.netlify.app" },
     { name: "DesignTool Hub", desc: "Die Anlaufstelle für den Start neuer Projekte: die besten Design-Ressourcen an einem Ort.", tags: ["Web Design", "Ressourcen"], url: "https://designtool.dev" },
-    { name: "bene-anti-boredom-space", desc: "In Arbeit: drei Browser-Games im Turborepo – DRIFT (Physik-Puzzle), GHOST.SH (Terminal-Hacker-Ermittlung) und GRIDLOCK (Live-Verkehrssteuerung mit OSM).", tags: ["Turborepo", "Canvas 2D", "TypeScript"], url: "https://github.com/Beneking102/bene-anti-boredom-space" },
+    { name: "bene-anti-boredom-space", desc: "In Arbeit: drei Browser-Games im Turborepo: DRIFT (Physik-Puzzle), GHOST.SH (Terminal-Hacker-Ermittlung) und GRIDLOCK (Live-Verkehrssteuerung mit OSM).", tags: ["Turborepo", "Canvas 2D", "TypeScript"], url: "https://github.com/Beneking102/bene-anti-boredom-space" },
   ],
   stack: {
     "Frontend": ["React", "Next.js", "TypeScript", "Tailwind CSS", "Motion"],
@@ -268,7 +271,7 @@ function repoApp(r) {
     render(body) {
       const demo = safeUrl(r.homepage);
       body.innerHTML = `<div class="pad"><h1 class="h-ico">${iconByEmoji(repoIcon(r))} ${esc(r.name)}</h1>
-        <div class="dim">${esc(r.language || "–")} · ★ ${r.stargazers_count} · zuletzt aktualisiert ${esc((r.pushed_at || "").slice(0, 10))}</div>
+        <div class="dim">${esc(r.language || "-")} · ★ ${r.stargazers_count} · zuletzt aktualisiert ${esc((r.pushed_at || "").slice(0, 10))}</div>
         <p>${esc(r.description || "Keine Beschreibung.")}</p>
         <div>${(r.topics || []).map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
         <div class="links" style="grid-auto-flow:column;margin-top:12px"><a href="${esc(safeUrl(r.html_url) || "https://github.com/" + PROFILE.user)}" target="_blank" rel="noopener noreferrer">⌘ Auf GitHub ansehen</a>${demo ? `<a href="${esc(demo)}" target="_blank" rel="noopener">▶ Live-Demo</a>` : ""}</div>
@@ -279,12 +282,19 @@ function repoApp(r) {
       fetch(`https://api.github.com/repos/${PROFILE.user}/${r.name}/readme`, { headers: { Accept: "application/vnd.github.raw" } })
         .then(res => { if (!res.ok) throw 0; return res.text(); })
         .then(t => { const c = cleanReadme(t) || "(README ist leer)"; pre.textContent = c; try { sessionStorage.setItem(key, c); } catch { /* egal */ } })
-        .catch(() => { pre.textContent = "(Kein README gefunden oder GitHub-API-Limit erreicht – schau direkt auf GitHub.)"; });
+        .catch(() => { pre.textContent = "(Kein README gefunden oder GitHub-API-Limit erreicht, schau direkt auf GitHub.)"; });
     },
   };
 }
 
 /* ---------- Apps ---------- */
+// Beleg zu einem Skill: Zertifikat öffnet die Zertifikate-App, ein eigenes Tool führt zu seinem Highlight-Link
+const proofHTML = p => {
+  if ((PROFILE.certs || []).some(c => c.short === p)) return `<button class="sk-p" data-open="certs">🏅 ${esc(p)}</button>`;
+  const h = (PROFILE.highlights || []).find(x => x.name === p);
+  return h ? `<a class="sk-p" href="${esc(safeUrl(h.url))}" target="_blank" rel="noopener noreferrer">${esc(p)} ↗</a>` : "";
+};
+const LEGAL = [["Impressum", "https://benedikt-pkr.info/impressum"], ["Datenschutz", "https://benedikt-pkr.info/privacy-policy"]];
 const APPS = {
   about: {
     title: "Über mich", icon: "👤", w: 600, h: 560,
@@ -296,7 +306,7 @@ const APPS = {
           <div style="margin-top:6px">${(PROFILE.certs || []).map(c => `<button class="tag" data-open="certs" style="cursor:pointer">🏅 ${esc(c.short)}</button>`).join("")}</div></div></div>
           <p>${esc(PROFILE.bio)}</p>
           <div class="opbar">${[["projects", "Repos"], ["certs", "Zertifikate"], ["ctf", "CTF"], ["terminal", "Terminal"], ["contact", "Kontakt"]].map(([id, t]) => `<button class="btn" data-open="${id}">${iconHTML(id)}${t}</button>`).join("")}</div>
-          <h2>Skills</h2>${PROFILE.skills.map(([n, v]) => `<div>${esc(n)} <span class="dim">${v}%</span></div><div class="bar"><div style="width:${v}%"></div></div>`).join("")}`,
+          <h2>Skills</h2><div class="skl">${PROFILE.skills.map(s => `<div class="sk"><div class="sk-h"><b>${esc(s.name)}</b>${proofHTML(s.proof)}</div><div>${s.topics.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div></div>`).join("")}</div>`,
         highlights: () => `<div class="cards">${(PROFILE.highlights || []).map(h => `<div class="card"><h3>${esc(h.name)}</h3><p>${esc(h.desc)}</p>${h.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}${safeUrl(h.url) ? `<div style="margin-top:8px"><a href="${esc(safeUrl(h.url))}" target="_blank" rel="noopener noreferrer">→ ansehen</a></div>` : ""}</div>`).join("")}</div>`,
         stack: () => Object.entries(PROFILE.stack || {}).map(([k, v]) => `<h2>${esc(k)}</h2><div>${v.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>`).join(""),
       };
@@ -329,29 +339,30 @@ const APPS = {
       const input = $("input", row);
       const hist = []; let hi = 0;
       const cmds = {
-        help: () => "Befehle: <span class='hi'>help about certs repos skills links neofetch nmap &lt;host&gt; ls cat open &lt;app|repo&gt; theme &lt;farbe&gt; wallpaper &lt;name&gt; lock clear</span>",
+        help: () => "Befehle: <span class='hi'>help about certs repos skills links impressum neofetch nmap &lt;host&gt; ls cat open &lt;app|repo&gt; theme &lt;farbe&gt; wallpaper &lt;name&gt; lock clear</span>",
         about: () => esc(PROFILE.bio),
         whoami: () => session.user === "guest" ? "guest (du bist hier nur zu Besuch 👀)" : session.user,
         repos: () => REPOS.map(r => `<span class="hi">${esc(r.name).padEnd(26)}</span>${esc(r.language || "-").padEnd(12)}${esc((r.description || "").slice(0, 60))}`).join("\n") || "Repos laden noch…",
         projects: () => cmds.repos(),
-        certs: () => (PROFILE.certs || []).map(c => `<span class="hi">${esc(c.short)}</span> – ${esc(c.name)} (${esc(c.issuer)})`).join("\n"),
+        certs: () => (PROFILE.certs || []).map(c => `<span class="hi">${esc(c.short)}</span>: ${esc(c.name)} (${esc(c.issuer)})`).join("\n"),
         links: () => cmds.contact(),
         nc: () => "<span class='ok'>Verbunden mit localhost:1337 …</span>\nBENE{1337_p0rt_0p3n}  ← Flag für die CTF-App",
         ls: () => "flag.txt  notes.md  <span class='hi'>repos/</span>",
         cat: a => a === "flag.txt" ? "<span class='ok'>BENE{cat_fl4g_txt}</span>  ← trag das in der CTF-App ein" : a === "notes.md" ? "TODO: mehr Bugs finden, weniger Kaffee trinken." : `<span class="err">cat: ${esc(a || "")}: Datei nicht gefunden</span>`,
         nmap: a => {
           const host = esc(a || "beneos.local");
-          const lines = [`Starting Nmap 7.9X ( simuliert ) – Ziel: ${host}`, "Host is up (0.00042s latency).", "PORT      STATE   SERVICE", "22/tcp    closed  ssh", "80/tcp    <span class='ok'>open</span>    http", "443/tcp   <span class='ok'>open</span>    https   ← dieses Portfolio", "1337/tcp  <span class='ok'>open</span>    elite   ← neugierig, hm?", "<span class='dim'>Alles nur Show: es wird nichts gescannt.</span>"];
+          const lines = [`Starting Nmap 7.9X ( simuliert ), Ziel: ${host}`, "Host is up (0.00042s latency).", "PORT      STATE   SERVICE", "22/tcp    closed  ssh", "80/tcp    <span class='ok'>open</span>    http", "443/tcp   <span class='ok'>open</span>    https   ← dieses Portfolio", "1337/tcp  <span class='ok'>open</span>    elite   ← neugierig, hm?", "<span class='dim'>Alles nur Show: es wird nichts gescannt.</span>"];
           lines.forEach((l, n) => setTimeout(() => out(l), 350 * (n + 1)));
           return null;
         },
-        skills: () => PROFILE.skills.map(([n, v]) => `${esc(n).padEnd(18)} ${"█".repeat(v / 5)}${"░".repeat(20 - v / 5)} ${v}%`).join("\n"),
+        skills: () => PROFILE.skills.map(s => `<span class="hi">${esc(s.name)}</span> [${esc(s.proof)}]\n  ${s.topics.map(esc).join(", ")}`).join("\n"),
+        impressum: () => LEGAL.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("\n"),
         contact: () => PROFILE.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("\n"),
         date: () => new Date().toLocaleString("de-DE"),
         neofetch: () => `<span class="hi">    ____  ______  ______
    / __ )/ ____/ / ____/   ${session.user}@beneos
   / __  / __/   / /        ---------------
- / /_/ / /___  / /___      OS: BeneOS 2.0 (Browser)
+ / /_/ / /___  / /___      OS: BeneOS (Browser)
 /_____/_____/  \\____/      Focus: Cybersecurity
                            Shell: beneosh
                            Apps: ${Object.keys(APPS).length} (${REPOS.length} Repos)
@@ -378,7 +389,7 @@ const APPS = {
         exit: () => { closeApp("terminal"); return null; },
       };
       Object.assign(cmds, window.TERM_CMDS || {});
-      out(`<span class="hi">BeneOS Terminal</span> – tippe <span class="hi">help</span> für alle Befehle (Tab vervollständigt).\n`);
+      out(`<span class="hi">BeneOS Terminal</span>: tippe <span class="hi">help</span> für alle Befehle (Tab vervollständigt).\n`);
       const complete = () => {
         const parts = input.value.split(/\s+/), v = parts[0].toLowerCase();
         if (parts.length === 1) {
@@ -438,7 +449,7 @@ const APPS = {
   cipher: {
     title: "Cipher Lab", icon: "🔐", w: 560, h: 480,
     render(body) {
-      body.innerHTML = `<div class="pad"><h1>Cipher Lab</h1><div class="dim">Encoder, Decoder, Hashes – alles lokal in deinem Browser.</div>
+      body.innerHTML = `<div class="pad"><h1>Cipher Lab</h1><div class="dim">Encoder, Decoder, Hashes, alles lokal in deinem Browser.</div>
         <textarea class="field" id="ci" rows="5" placeholder="Eingabe…" spellcheck="false"></textarea>
         <div class="opbar"></div>
         <textarea class="field" id="co" rows="5" placeholder="Ausgabe" readonly></textarea></div>`;
@@ -539,7 +550,7 @@ const APPS = {
         body.innerHTML = `<div class="pad"><h1>Mini CTF</h1><div class="dim">Finde die Flags im Format <code>BENE{...}</code> · Gelöst: <b>${solved.size}/${C.length}</b></div>
           ${C.map(([t, h, d], k) => `<div class="card" style="margin-top:10px;${solved.has(k) ? "border-color:#39ff88" : ""}"><h3>${solved.has(k) ? "✅" : "🚩"} ${k + 1}. ${esc(t)}</h3><p class="dim">${esc(h)}</p>
           <code class="blk">${esc(d())}</code><form data-k="${k}" style="display:flex;gap:6px;margin-top:8px"><input class="field" placeholder="BENE{...}" style="margin:0" ${solved.has(k) ? "disabled" : ""}><button class="btn" ${solved.has(k) ? "disabled" : ""}>Check</button></form></div>`).join("")}
-          ${solved.size === C.length ? `<h2>🏆 Alle Flags gefunden – du bist ready für den Job.</h2>` : ""}</div>`;
+          ${solved.size === C.length ? `<h2>🏆 Alle Flags gefunden, du bist ready für den Job.</h2>` : ""}</div>`;
         body.querySelectorAll("form").forEach(f => f.onsubmit = e => {
           e.preventDefault();
           const k = +f.dataset.k, v = $("input", f).value.trim();
@@ -722,7 +733,7 @@ function enterDesktop(user) {
   const certs = PROFILE.certs || [];
   if (certs.length) { const w = $("#badge"); w.hidden = false; w.innerHTML = `<span>🏅</span>${certs.map(c => `<b>${esc(c.short)}</b>`).join("")}<small>certified</small>`; w.onclick = () => openApp("certs"); }
   openApp("about");
-  if (user === "admin") toast("🚩 Willkommen, <b>admin</b>! Flag: <code>BENE{d3f4ult_cr3ds_f41l}</code><br><small>Default-Credentials sind ein Klassiker – trag die Flag im Mini CTF ein.</small>");
+  if (user === "admin") toast("🚩 Willkommen, <b>admin</b>! Flag: <code>BENE{d3f4ult_cr3ds_f41l}</code><br><small>Default-Credentials sind ein Klassiker. Trag die Flag im Mini CTF ein.</small>");
   else toast(`Willkommen, <b>${esc(user)}</b>. Drück <code>Strg+K</code> für die Suche oder tippe <code>help</code> im Terminal 👾`);
 }
 function shutdown() {

@@ -17,7 +17,7 @@
     form.hidden = true; auth.hidden = true; tiles.hidden = false;
     authLog.textContent = ""; authBar.style.width = "0";
     avatar.textContent = PROFILE.name[0];
-    sub.textContent = L.locked ? `Sitzung gesperrt – ${session.user}` : "Wähle ein Konto";
+    sub.textContent = L.locked ? `Sitzung gesperrt: ${session.user}` : "Wähle ein Konto";
     tiles.querySelectorAll(".utile").forEach(b => { b.hidden = L.locked && b.dataset.u !== "guest"; });
     if (!L.until) msg.textContent = "";
     const first = tiles.querySelector(".utile:not([hidden])"); if (first) first.focus();
@@ -44,11 +44,11 @@
         clearInterval(L.timer); L.until = 0; L.fails = 0;
         form.querySelectorAll("input,button").forEach(x => { x.disabled = false; });
         msg.textContent = "";
-        hint.textContent = "Hinweis: Manche Systeme sind ab Werk unsicher – Default-Credentials sind ein Klassiker. 😉";
+        hint.textContent = "Hinweis: Manche Systeme sind ab Werk unsicher. Default-Credentials sind ein Klassiker. 😉";
         if (!form.hidden) (inU.readOnly ? inP : inU).focus();
         return;
       }
-      msg.textContent = `🚨 Zu viele Fehlversuche – gesperrt für ${left}s (Vorfall protokolliert, nur Show)`;
+      msg.textContent = `🚨 Zu viele Fehlversuche, gesperrt für ${left}s (Vorfall protokolliert, nur Show)`;
     };
     tick(); L.timer = setInterval(tick, 250);
   }

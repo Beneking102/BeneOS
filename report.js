@@ -135,7 +135,7 @@ window.EXTRA_APPS = window.EXTRA_APPS || {};
   const load = () => { const d = store.get(KEY, null); return d ? sanitize(d) : blank(); };
   const demo = () => {
     const d = blank(), t = n => TEMPLATES.find(x => x.name.startsWith(n));
-    Object.assign(d.meta, { title: "Web-Applikationstest Online-Shop", client: "Muster GmbH (fiktives Beispiel)", period: "01.–05. Juni 2026", scope: "- https://shop.example.test (Webshop, Testumgebung)\n- https://api.example.test (REST-API)\nNicht im Scope: Produktivsysteme, Social Engineering, DoS-Tests.", summary: "Alle Angaben in diesem Bericht sind fiktive Beispieldaten zur Demonstration des Generators." });
+    Object.assign(d.meta, { title: "Web-Applikationstest Online-Shop", client: "Muster GmbH (fiktives Beispiel)", period: "1. bis 5. Juni 2026", scope: "- https://shop.example.test (Webshop, Testumgebung)\n- https://api.example.test (REST-API)\nNicht im Scope: Produktivsysteme, Social Engineering, DoS-Tests.", summary: "Alle Angaben in diesem Bericht sind fiktive Beispieldaten zur Demonstration des Generators." });
     const mk = (n, over) => { const x = t(n); return { id: uid(), title: x.name, vec: V(x.vec), asset: "", desc: x.desc, impact: x.impact, repro: x.repro, fix: x.fix, refs: x.refs, ...over }; };
     d.findings.push(
       mk("SQL-Injection", { asset: "https://shop.example.test/login (Parameter: user)", repro: "1. Im Feld „user“ der Anmeldung ein einfaches Anführungszeichen (') senden.\n2. Die Anwendung antwortet mit einer SQL-Fehlermeldung.\n3. Mit ' OR '1'='1 -- wird die Anmeldung ohne gültiges Passwort umgangen." }),
@@ -162,7 +162,7 @@ window.EXTRA_APPS = window.EXTRA_APPS || {};
     const flushL = () => { if (list.length) { out += `<ul>${list.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`; list = []; } };
     lines.forEach(l => { if (/^\s*[-•*]\s+/.test(l)) { flushP(); list.push(l.replace(/^\s*[-•*]\s+/, "")); } else if (!l.trim()) { flushP(); flushL(); } else { flushL(); para.push(l); } });
     flushP(); flushL();
-    return out || `<p class="rpt-none">–</p>`;
+    return out || `<p class="rpt-none">-</p>`;
   };
   const chart = c => {
     const keys = Object.keys(SEV), max = Math.max(1, ...keys.map(k => c[k]));
@@ -178,15 +178,15 @@ window.EXTRA_APPS = window.EXTRA_APPS || {};
       <section><h2>1 Management Summary</h2><p>${esc(autoSummary(d))}</p>${m.summary ? paras(m.summary) : ""}
         <div class="rpt-sumrow">${chart(c)}<div class="rpt-risk">${ov ? `<div class="rpt-risk-l">Gesamtrisiko</div><div class="rpt-risk-v" style="color:${SEV[ov].col}">${esc(SEV[ov].de)}</div>` : ""}</div></div></section>
       <section><h2>2 Scope &amp; Methodik</h2><h3>Scope</h3>${paras(m.scope)}<h3>Methodik</h3>${paras(m.method)}</section>
-      <section><h2>3 Übersicht der Findings</h2>${list.length ? `<table class="rpt-tbl"><tr><th>ID</th><th>Titel</th><th>Schweregrad</th><th>Betroffen</th></tr>${list.map(({ f, c: cv }, i) => `<tr><td>F-${String(i + 1).padStart(2, "0")}</td><td>${esc(f.title)}</td><td>${badge(cv)}</td><td>${esc(f.asset) || "–"}</td></tr>`).join("")}</table>` : `<p class="rpt-none">Keine Findings.</p>`}</section>
+      <section><h2>3 Übersicht der Findings</h2>${list.length ? `<table class="rpt-tbl"><tr><th>ID</th><th>Titel</th><th>Schweregrad</th><th>Betroffen</th></tr>${list.map(({ f, c: cv }, i) => `<tr><td>F-${String(i + 1).padStart(2, "0")}</td><td>${esc(f.title)}</td><td>${badge(cv)}</td><td>${esc(f.asset) || "-"}</td></tr>`).join("")}</table>` : `<p class="rpt-none">Keine Findings.</p>`}</section>
       <section><h2>4 Findings im Detail</h2>${list.map(({ f, c: cv }, i) => `<div class="rpt-f"><h3>F-${String(i + 1).padStart(2, "0")} ${esc(f.title)} ${badge(cv)}</h3>
         <div class="rpt-vec">${esc(cv.vector)}</div>${f.asset ? `<p><b>Betroffen:</b> ${esc(f.asset)}</p>` : ""}
         <h4>Beschreibung</h4>${paras(f.desc)}<h4>Auswirkung</h4>${paras(f.impact)}<h4>Nachvollziehen</h4>${paras(f.repro)}<h4>Empfehlung</h4>${paras(f.fix)}${f.refs ? `<h4>Referenzen</h4>${paras(f.refs)}` : ""}</div>`).join("") || `<p class="rpt-none">Keine Findings.</p>`}</section>
       <section><h2>5 Anhang</h2><h3>Bewertungsskala (CVSS 3.1)</h3><table class="rpt-tbl"><tr><th>Schweregrad</th><th>CVSS-Score</th></tr>
-        ${[["critical", "9,0 – 10,0"], ["high", "7,0 – 8,9"], ["medium", "4,0 – 6,9"], ["low", "0,1 – 3,9"], ["info", "0,0"]].map(([k, r]) => `<tr><td><span class="rpt-sev" style="background:${SEV[k].col}">${SEV[k].de}</span></td><td>${r}</td></tr>`).join("")}</table>
+        ${[["critical", "9,0 bis 10,0"], ["high", "7,0 bis 8,9"], ["medium", "4,0 bis 6,9"], ["low", "0,1 bis 3,9"], ["info", "0,0"]].map(([k, r]) => `<tr><td><span class="rpt-sev" style="background:${SEV[k].col}">${SEV[k].de}</span></td><td>${r}</td></tr>`).join("")}</table>
         <p class="rpt-small">Hinweis: Dieser Bericht gibt den Stand zum Testzeitpunkt wieder und stellt keine Garantie für die Abwesenheit weiterer Schwachstellen dar. Die Tests erfolgten ausschließlich im vereinbarten Scope.</p></section></article>`;
   }
-  const mdCell = t => String(t || "–").replace(/\|/g, "\\|").replace(/\r?\n/g, " ");
+  const mdCell = t => String(t || "-").replace(/\|/g, "\\|").replace(/\r?\n/g, " ");
   function renderMd(d) {
     const m = d.meta, list = sorted(d), c = counts(d), ov = overall(c), L = [];
     L.push(`# ${m.title}`, "", `**${(m.conf || "Vertraulich").toUpperCase()}**`, "");
@@ -194,15 +194,15 @@ window.EXTRA_APPS = window.EXTRA_APPS || {};
     L.push("", "## 1 Management Summary", "", autoSummary(d), ""); if (m.summary) L.push(m.summary, "");
     if (ov) L.push(`**Gesamtrisiko:** ${SEV[ov].de}`, "");
     L.push("| Schweregrad | Anzahl |", "|---|---|", ...Object.keys(SEV).map(k => `| ${SEV[k].de} | ${c[k]} |`), "");
-    L.push("## 2 Scope & Methodik", "", "### Scope", "", m.scope || "–", "", "### Methodik", "", m.method || "–", "");
+    L.push("## 2 Scope & Methodik", "", "### Scope", "", m.scope || "-", "", "### Methodik", "", m.method || "-", "");
     L.push("## 3 Übersicht der Findings", "");
     if (list.length) L.push("| ID | Titel | Schweregrad | Betroffen |", "|---|---|---|---|", ...list.map(({ f, c: cv }, i) => `| F-${String(i + 1).padStart(2, "0")} | ${mdCell(f.title)} | ${SEV[cv.sev].de} (${cv.score.toFixed(1)}) | ${mdCell(f.asset)} |`)); else L.push("Keine Findings.");
     L.push("", "## 4 Findings im Detail", "");
     list.forEach(({ f, c: cv }, i) => {
       L.push(`### F-${String(i + 1).padStart(2, "0")} ${f.title}`, "", `**Schweregrad:** ${SEV[cv.sev].de} (${cv.score.toFixed(1)}) · \`${cv.vector}\``, ""); if (f.asset) L.push(`**Betroffen:** ${f.asset}`, "");
-      L.push("**Beschreibung**", "", f.desc || "–", "", "**Auswirkung**", "", f.impact || "–", "", "**Nachvollziehen**", "", f.repro || "–", "", "**Empfehlung**", "", f.fix || "–", ""); if (f.refs) L.push("**Referenzen**", "", f.refs, "");
+      L.push("**Beschreibung**", "", f.desc || "-", "", "**Auswirkung**", "", f.impact || "-", "", "**Nachvollziehen**", "", f.repro || "-", "", "**Empfehlung**", "", f.fix || "-", ""); if (f.refs) L.push("**Referenzen**", "", f.refs, "");
     });
-    L.push("## 5 Anhang", "", "Bewertung nach CVSS 3.1: Kritisch 9,0–10,0 · Hoch 7,0–8,9 · Mittel 4,0–6,9 · Niedrig 0,1–3,9 · Informativ 0,0.", "", "*Dieser Bericht gibt den Stand zum Testzeitpunkt wieder und stellt keine Garantie für die Abwesenheit weiterer Schwachstellen dar.*", "");
+    L.push("## 5 Anhang", "", "Bewertung nach CVSS 3.1: Kritisch 9,0 bis 10,0 · Hoch 7,0 bis 8,9 · Mittel 4,0 bis 6,9 · Niedrig 0,1 bis 3,9 · Informativ 0,0.", "", "*Dieser Bericht gibt den Stand zum Testzeitpunkt wieder und stellt keine Garantie für die Abwesenheit weiterer Schwachstellen dar.*", "");
     return L.join("\n");
   }
 
@@ -237,9 +237,9 @@ window.EXTRA_APPS = window.EXTRA_APPS || {};
       const drawProjekt = () => {
         body.querySelector(".rp-view").innerHTML = `<div class="rp-grid">${fld("title", "Titel")}${fld("client", "Kunde")}${fld("tester", "Erstellt von")}${fld("date", "Datum", "date")}${fld("period", "Testzeitraum")}${fld("version", "Version")}
           <label class="rp-l">Vertraulichkeit<select class="field" data-m="conf">${["Vertraulich", "Streng vertraulich", "Intern", "Öffentlich"].map(o => `<option ${doc.meta.conf === o ? "selected" : ""}>${o}</option>`).join("")}</select></label></div>
-          ${area("scope", "Scope (Listen mit „- “ beginnen)", 4)}${area("method", "Methodik", 3)}${area("summary", "Eigene Ergänzung zur Management Summary (optional – die Zahlen werden automatisch erzeugt)", 3)}
+          ${area("scope", "Scope (Listen mit „- “ beginnen)", 4)}${area("method", "Methodik", 3)}${area("summary", "Eigene Ergänzung zur Management Summary (optional, die Zahlen werden automatisch erzeugt)", 3)}
           <div class="opbar" style="margin-top:12px"><button class="btn" id="rdemo">🧪 Beispielbericht laden</button><button class="btn" id="rnew">🗋 Neuer Bericht</button><button class="btn" id="rjson">⬇ JSON sichern</button><button class="btn" id="rload">⬆ JSON laden</button><input type="file" id="rfile" accept="application/json,.json" hidden></div>
-          <div class="dim" style="margin-top:8px;font-size:12px">Autosave im Browser. Nichts wird hochgeladen. Vorlagentexte sind Beispiele – vor der Nutzung beim Kunden fachlich prüfen.</div><div id="rmsg" style="min-height:20px;margin-top:6px"></div>`;
+          <div class="dim" style="margin-top:8px;font-size:12px">Autosave im Browser. Nichts wird hochgeladen. Vorlagentexte sind Beispiele. Vor der Nutzung beim Kunden fachlich prüfen.</div><div id="rmsg" style="min-height:20px;margin-top:6px"></div>`;
       };
       const listHtml = () => doc.findings.map(f => { const c = cvss(f.vec); return `<button class="rp-item ${f.id === sel ? "on" : ""}" data-sel="${esc(f.id)}"><span class="rpt-sev" style="background:${SEV[c.sev].col}">${c.score.toFixed(1)}</span><span class="rp-t">${esc(f.title)}</span></button>`; }).join("") || `<div class="dim" style="padding:10px">Noch keine Findings. Füge eines hinzu oder wähle eine Vorlage.</div>`;
       const drawFindings = () => {
@@ -278,7 +278,7 @@ window.EXTRA_APPS = window.EXTRA_APPS || {};
       const drawBericht = () => {
         const warn = /\[[A-ZÄÖÜ][A-ZÄÖÜ_ /-]{2,}\]/.test(JSON.stringify(doc));
         body.querySelector(".rp-view").innerHTML = `<div class="opbar"><button class="btn" id="emd">⬇ Markdown</button><button class="btn" id="ehtml">⬇ HTML</button><button class="btn" id="epdf">🖨 Drucken / PDF</button><button class="btn" id="ecopy">📋 Markdown kopieren</button></div>
-          ${warn ? `<div class="rp-warn">⚠ Es sind noch Platzhalter in eckigen Klammern (z. B. [PARAMETER]) vorhanden – bitte ersetzen.</div>` : ""}
+          ${warn ? `<div class="rp-warn">⚠ Es sind noch Platzhalter in eckigen Klammern (z. B. [PARAMETER]) vorhanden, bitte ersetzen.</div>` : ""}
           <div class="rp-page">${renderHtml(doc)}</div>`;
         const base = slug(doc.meta.title);
         $("#emd", body).onclick = () => { download(base + ".md", "text/markdown;charset=utf-8", renderMd(doc)); achieve("report"); sfx("success"); };
