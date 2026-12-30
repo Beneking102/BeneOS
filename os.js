@@ -43,12 +43,12 @@ const PROFILE = {
     },
   ],
   highlights: [                              // Spotlight-Projekte (Texte aus meinem GitHub-Profil)
-    { name: "pkgsnitch", desc: "Rust-CLI für sichere Paket-Updates: zeigt, was eine neue npm- oder PyPI-Version beim Installieren und Importieren tut, was die alte nicht getan hat.", tags: ["Rust", "CLI", "Supply Chain"], url: "https://github.com/Beneking102/pkgsnitch" },
+    { name: "pkgsnitch", desc: "Rust-CLI für sichere Paket-Updates: zeigt, was eine neue npm- oder PyPI-Version beim Installieren und Importieren tut, was die alte nicht getan hat.", tags: ["Rust", "CLI", "Supply Chain"], url: "https://pkgsnitch.benedikt-pkr.info" },
     { name: "bene-guard", desc: "VS-Code-Extension als Echtzeit-Security-Assistent: scannt npm-Abhängigkeiten per OSV auf CVEs, prüft Security-Header (Next.js, Vercel, Netlify, Helmet), erzeugt STRIDE-Threat-Models und bewertet Projekte von A+ bis F.", tags: ["TypeScript", "VS Code API", "OSV", "OWASP", "STRIDE"], url: "https://bene-guard.benedikt-pkr.info" },
     { name: "bene-npm-scanner", desc: "NPM-Dependency-CVE-Scanner: package.json einfügen und einen vollständigen Schwachstellenbericht über OSV.dev erhalten. Kein Login, keine Speicherung, kein Tracking.", tags: ["React", "TypeScript", "OSV.dev"], url: "https://npm-scanner.benedikt-pkr.info" },
     { name: "Benedictum", desc: "Eine lateinische Esoterik-Programmiersprache, deren Quelltext wie ein Gebet klingt. 14 Befehle, Turing-vollständig, in C99 geschrieben, mit Tape-Debugger, Tokenizer und Python-Interpreter.", tags: ["C99", "Esolang", "MIT"], url: "https://esolangs.org/wiki/Benedictum" },
     { name: "Procgen Maps", desc: "Blender-Add-on, das in Sekunden ganze Städte erzeugt: Straßen, Gebäude, Fluss, Gelände und Dungeons, mit Export als glTF, FBX oder USDZ.", tags: ["Python", "Blender", "glTF"], url: "https://github.com/Beneking102/bene-proggen-maps" },
-    { name: "bene-ui", desc: "Security-themed React-Komponentenbibliothek für Dashboards, Scanner und Threat-Visualisierung.", tags: ["React", "UI", "npm"], url: "https://bene-ui.vercel.app" },
+    { name: "bene-ui", desc: "Security-themed React-Komponentenbibliothek für Dashboards, Scanner und Threat-Visualisierung.", tags: ["React", "UI", "npm"], url: "https://shield-ui.benedikt-pkr.info" },
     { name: "bene-design-fonts", desc: "Zwei selbst gebaute Schriften: BeneHack (eckig, kondensiert, cyber) und BeneComic (verspielt). Mit Tailwind-Plugin und React-Komponente.", tags: ["fonttools", "React", "Tailwind"], url: "https://fonts.benedikt-pkr.info" },
     { name: "ChromaForge", desc: "Design-Plattform für Farbpaletten und Themes mit Farbtheorie-Tools und Palette-Generator.", tags: ["Color Theory", "UI/UX"], url: "https://chromaforge.netlify.app" },
     { name: "DesignTool Hub", desc: "Die Anlaufstelle für den Start neuer Projekte: die besten Design-Ressourcen an einem Ort.", tags: ["Web Design", "Ressourcen"], url: "https://designtool.dev" },
@@ -64,7 +64,7 @@ const PROFILE = {
     { name: "bene-guard", desc: "VS-Code-Extension: CVE-Scan, Header-Lint, STRIDE", url: "https://bene-guard.benedikt-pkr.info" },
     { name: "ChromaForge", desc: "Farbpaletten & Themes", url: "https://chromaforge.netlify.app" },
     { name: "DesignTool Hub", desc: "Design-Ressourcen für neue Projekte", url: "https://designtool.dev" },
-    { name: "bene-ui", desc: "Security-Themed React-Komponenten", url: "https://bene-ui.vercel.app" },
+    { name: "bene-ui", desc: "Security-Themed React-Komponenten", url: "https://shield-ui.benedikt-pkr.info" },
   ],
   links: [
     { label: "⌘ GitHub", url: "https://github.com/Beneking102" },
