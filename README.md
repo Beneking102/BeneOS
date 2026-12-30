@@ -2,7 +2,7 @@
 
 > A cyber-themed operating system that runs entirely in your browser – the portfolio of **Benedikt Pankratz**, Cybersecurity Consultant (eWPTX, eCIR).
 
-**Live:** https://beneos.netlify.app
+**Live:** https://os.benedikt-pkr.info
 
 ![BeneOS desktop](og-image.png)
 

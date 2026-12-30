@@ -5,6 +5,13 @@
   command = "node scripts/update-repos.mjs && node scripts/build.mjs"
   publish = "dist"
 
+# Die Seite hat eine eigene Adresse, die von Netlify leitet dorthin weiter.
+[[redirects]]
+  from = "https://beneos.netlify.app/*"
+  to = "https://os.benedikt-pkr.info/:splat"
+  status = 301
+  force = true
+
 [[headers]]
   for = "/*"
   [headers.values]
