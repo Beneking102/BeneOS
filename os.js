@@ -53,7 +53,7 @@ const PROFILE = {
     { name: "bene-design-fonts", desc: "Zwei selbst gebaute Schriften: BeneHack (eckig, kondensiert, cyber) und BeneComic (verspielt). Mit Tailwind-Plugin und React-Komponente.", tags: ["fonttools", "React", "Tailwind"], url: "https://fonts.benedikt-pkr.info" },
     { name: "ChromaForge", desc: "Design-Plattform für Farbpaletten und Themes mit Farbtheorie-Tools und Palette-Generator.", tags: ["Color Theory", "UI/UX"], url: "https://chromaforge.netlify.app" },
     { name: "DesignTool Hub", desc: "Die Anlaufstelle für den Start neuer Projekte: die besten Design-Ressourcen an einem Ort.", tags: ["Web Design", "Ressourcen"], url: "https://designtool.dev" },
-    { name: "bene-anti-boredom-space", desc: "In Arbeit: drei Browser-Games im Turborepo: DRIFT (Physik-Puzzle), GHOST.SH (Terminal-Hacker-Ermittlung) und GRIDLOCK (Live-Verkehrssteuerung mit OSM).", tags: ["Turborepo", "Canvas 2D", "TypeScript"], url: "https://github.com/Beneking102/bene-anti-boredom-space" },
+    { name: "Anti-Boredom Space", desc: "Sieben kleine Browserspiele gegen Langeweile, jedes mit eigenem Stil, von Straßenkreide bis Kreuzstich. Mit echter Bestenliste, auf Deutsch und Englisch.", tags: ["JavaScript", "Canvas 2D", "Cloudflare"], url: "https://bored.benedikt-pkr.info" },
   ],
   stack: {
     "Frontend": ["React", "Next.js", "TypeScript", "Tailwind CSS", "Motion"],
@@ -67,6 +67,7 @@ const PROFILE = {
     { name: "ChromaForge", desc: "Farbpaletten & Themes", url: "https://chromaforge.netlify.app" },
     { name: "DesignTool Hub", desc: "Design-Ressourcen für neue Projekte", url: "https://designtool.dev" },
     { name: "bene-ui", desc: "Security-Themed React-Komponenten", url: "https://shield-ui.benedikt-pkr.info" },
+    { name: "Anti-Boredom Space", desc: "Sieben kleine Spiele gegen Langeweile", url: "https://bored.benedikt-pkr.info" },
   ],
   links: [
     { label: "⌘ GitHub", url: "https://github.com/Beneking102" },
