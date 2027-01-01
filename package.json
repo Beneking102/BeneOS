@@ -2,6 +2,10 @@
   "name": "beneos",
   "private": true,
   "type": "module",
+  "scripts": {
+    "pruefen": "node scripts/pruefen.mjs alles",
+    "live": "node scripts/pruefen.mjs alles && npx --yes netlify-cli@27.12.0 deploy --prod --dir dist"
+  },
   "dependencies": {
     "@netlify/blobs": "^8.1.0"
   }

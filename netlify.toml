@@ -2,7 +2,7 @@
 # Beim Deploy wird der Repo-Snapshot (repos-fallback.js) frisch von GitHub geholt.
 # Schlägt das fehl (z. B. API-Limit), bleibt der letzte Snapshot erhalten – der Build bricht nicht ab.
 [build]
-  command = "node scripts/update-repos.mjs && node scripts/build.mjs"
+  command = "node scripts/pruefen.mjs pakete && node scripts/update-repos.mjs && node scripts/build.mjs && node scripts/pruefen.mjs seite"
   publish = "dist"
 
 # Die Seite hat eine eigene Adresse, die von Netlify leitet dorthin weiter.

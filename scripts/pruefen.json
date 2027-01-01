@@ -1,0 +1,10 @@
+{
+  "adresse": "https://os.benedikt-pkr.info",
+  "ordner": "dist",
+  "bauen": "node scripts/build.mjs",
+  "seiten": ["/", "/tap.html", "/chaos.html", "/grusel.html", "/semmel.html"],
+  "dynamisch": ["/.netlify/functions/", "/api/"],
+  "mindestalter": 3,
+  "installskripte": [],
+  "ausnahmen": []
+}

@@ -1,0 +1,3 @@
+#!/bin/sh
+# Prüft vor jedem Push auf main. Einschalten: git config core.hooksPath scripts/haken
+cd "$(dirname "$0")/../.." && exec node scripts/pruefen.mjs push
