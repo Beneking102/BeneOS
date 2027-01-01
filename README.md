@@ -62,7 +62,15 @@ Run locally: open `index.html`, or `npx serve .` (no build needed for local use)
 `netlify.toml` configures everything: security headers (CSP, HSTS, X-Frame-Options, …) and the build
 (`scripts/update-repos.mjs` refreshes the offline repo snapshot, `scripts/build.mjs` writes `dist/` and adds a content hash to every JS/CSS URL, e.g. `style.css?v=500e089d5f`).
 The hashes make cache mix-ups impossible – important behind CDNs/proxies (like Cloudflare) that cache static files for hours and ignore cache headers.
-Manual deploy: `node scripts/build.mjs && npx netlify-cli deploy --prod --dir dist`.
+Manual deploy: `npm run live`. It runs the checks below first and uploads only if they pass.
+
+**Checks before going live** (`scripts/pruefen.mjs`, no dependencies, settings in `scripts/pruefen.json`):
+
+- Dependencies: known vulnerabilities and reported malware (npm audit and OSV), nothing younger than three days, only from npm, install scripts are off.
+- Built files: dead links, missing files, leaked keys.
+- Browser: every page is loaded in two widths. Script errors, blocked files, overflow and dead external links stop the release.
+
+`npm run pruefen` runs everything. `git config core.hooksPath scripts/haken` also runs it before every push to `main`.
 
 **Auto-deploy via GitHub Actions** (`.github/workflows/deploy.yml`): deploys on every push to `main` and once a day.
 Add two repository secrets: `NETLIFY_SITE_ID` and `NETLIFY_AUTH_TOKEN` (Netlify → User settings → Applications → Personal access tokens).
